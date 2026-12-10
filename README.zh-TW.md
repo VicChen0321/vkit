@@ -92,7 +92,7 @@ vic-mode 會重述目標和能達成目標的最小改動，然後挑一個 play
 
 | Playbook | 用途 |
 |---|---|
-| [investigation](./skills/vic-mode/playbooks/investigation.md) | 唯讀的問題：某個東西怎麼運作、為什麼這樣設計。 |
+| [investigation](./skills/vic-mode/playbooks/investigation.md) | 唯讀的問題：某個東西怎麼運作、為什麼這樣設計，或該選哪個方案。 |
 | [bug-fix](./skills/vic-mode/playbooks/bug-fix.md) | 重現、找根因、修正、證明。 |
 | [feature](./skills/vic-mode/playbooks/feature.md) | 新功能，先定資料形狀再寫邏輯。 |
 | [refactoring](./skills/vic-mode/playbooks/refactoring.md) | 只改結構，行為保持不變。 |

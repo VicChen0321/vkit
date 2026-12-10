@@ -90,7 +90,7 @@ vic-mode restates the goal and the smallest change that meets it, picks a playbo
 
 | Playbook | For |
 |---|---|
-| [investigation](./skills/vic-mode/playbooks/investigation.md) | A read-only question about how or why something works. |
+| [investigation](./skills/vic-mode/playbooks/investigation.md) | A read-only question: how or why something works, or which option to pick. |
 | [bug-fix](./skills/vic-mode/playbooks/bug-fix.md) | Reproduce, find the root cause, fix, prove. |
 | [feature](./skills/vic-mode/playbooks/feature.md) | New behavior, built from a named data shape. |
 | [refactoring](./skills/vic-mode/playbooks/refactoring.md) | Structure changes that keep behavior identical. |

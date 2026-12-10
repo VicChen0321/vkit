@@ -115,7 +115,7 @@ Open `playbooks/<name>.md`.
 
 | Playbook | Use for |
 |---|---|
-| `investigation` | A read-only question: how does X work, why is Y built this way, is Z true. |
+| `investigation` | A read-only question: how does X work, why is Y built this way, is Z true, which option to pick. |
 | `bug-fix` | A defect: reproduce, find the root cause, fix, prove. |
 | `feature` | New or changed behavior. |
 | `refactoring` | A change to structure that must keep behavior identical. |
