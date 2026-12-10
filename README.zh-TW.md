@@ -110,10 +110,6 @@ vic-mode 會重述目標和能達成目標的最小改動，然後挑一個 play
 
 「只能明確呼叫」的意思是模型不會自己載入這個 skill。Claude Code 和 Antigravity 讀 frontmatter 裡的 `disable-model-invocation: true`；Codex 不理會這個欄位，改讀 `agents/openai.yaml` 裡的 `policy.allow_implicit_invocation: false`。所以每個只能明確呼叫的 skill 兩者都有。
 
-### 委派用的 agent（Claude Code）
-
-[`agents/vic-agent.md`](./agents/vic-agent.md) 是 vic-mode 在 Claude Code 裡啟動的 subagent（從 plugin 安裝時叫 `vkit:vic-agent`）。它開工前會先讀 vic-mode 的 worker 規則，使用 `opus` 別名（自動跟著最新版 Opus），推理強度是 `high`。遇到審查或難查的根因時，vic-mode 會把那一次啟動調到 `xhigh`。Codex 和 Antigravity 則用各自預設的 subagent，搭配同一份 brief。
-
 ## vic-mode 如何配合不同的 repo
 
 vkit 沒有設定檔，依照下面的順序判斷：
@@ -124,7 +120,7 @@ vkit 沒有設定檔，依照下面的順序判斷：
 | Forge | `github.com` 用 `gh`；其他 host 看 `glab` 或 `gh` 哪個已登入該 host。 |
 | Commit 語言 | 先看你的指令，再看 repo 最近 commit 的語言，最後用你的回覆語言。 |
 | 委派 | 短小、範圍明確的工作用 subagent；長時間、可平行、你可能想觀察或介入的工作，在允許時（見下方）用 agent team。 |
-| 模型 | Claude Code 裡的 vic-agent 用最新版 Opus，推理強度 `high`，審查和難查的除錯用 `xhigh`。其他工具裡，負責寫程式或判斷的 subagent 用 session 的模型；機械式工作可以用較便宜的等級。除非你要求，不會改用更貴的模型。agent team 裡的選擇則是「哪個 agent 負責哪個角色」。 |
+| 模型 | 負責寫程式或判斷的 subagent 用 session 的模型，推理強度實作用 `high`、審查和難查的除錯用 `xhigh`；機械式工作可以用較便宜的等級。除非你要求，不會改用更貴的模型。agent team 裡的選擇則是「哪個 agent 負責哪個角色」。 |
 | 審查小組 | 你要求時；碰到並行、資料遷移、驗證授權或金流、跨模組 API 的改動時也會自動啟動。審查者會分散在你允許的各家廠商；只允許一家時，則分散在不同模型。 |
 | 整合 | log 查詢、metrics、知識庫、issue tracker、聊天工具，只要 session 裡有對應的 skill、MCP server 或 CLI 就會使用。 |
 

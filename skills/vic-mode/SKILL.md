@@ -83,7 +83,6 @@ Choose by the work, when both are available:
 
 ### Rules for both
 
-- In Claude Code, spawn subagents as `vic-agent` (`vkit:vic-agent` when vkit is installed as a plugin), not as a general-purpose agent. Where vic-agent is missing, use the harness's default subagent with the same brief.
 - Starting any subagent or worker agent → the first line of its brief is `Read <vic-mode>/worker.md before anything else.` with the absolute path filled in. Then the goal, the task, and file paths to read. Point at files instead of pasting their contents.
 - Fresh subagent for each new task, fix round, or retry. Give it the original brief, every later instruction, and the previous attempt's report. Resume an old one only when it holds state that is costly to move (uncommitted changes, a running process).
 - You own every subagent's output. Read its diff, check its evidence, and write your own summary.
@@ -91,12 +90,10 @@ Choose by the work, when both are available:
 
 ### Models
 
-vkit names model families, never versions; versions change with each release.
+vkit names model families and effort levels, never versions; versions change with each release.
 
-- vic-agent runs on Claude Code's `opus` alias, which follows the latest Opus, at `high` effort. That fits implementation from a settled brief.
-- Raise one spawn to `xhigh` effort for judgment-heavy work: review panel seats, a root cause that resisted a first pass, or a design choice delegated with its tradeoffs. Use `max` only when the user asks. Pass the effort when spawning if the harness accepts it.
-- When the session runs a cheaper model on purpose, pass the session's model when spawning vic-agent instead of letting it pin `opus`.
-- In other harnesses, subagents doing code, judgment, or review run on the session's model: do not set a model.
+- Subagents doing code, judgment, or review run on the session's model: do not set a model.
+- Give delegated implementation `high` effort, and judgment-heavy spawns `xhigh`: review panel seats, a root cause that resisted a first pass, or a design choice delegated with its tradeoffs. Use `max` only when the user asks. Pass the effort when spawning if the harness accepts it; otherwise subagents inherit the session's.
 - Subagents doing mechanical edits, wide searches, or rerunning checks may use a cheaper tier when the harness offers one (for example `sonnet` or `haiku` in Claude Code, `flash` in Antigravity).
 - Never pick a costlier model than the session's unless the user asks.
 - In an agent team, the choice is which agent takes which role; each agent runs on its own default model.
@@ -112,7 +109,7 @@ Lean usage is on when the user asks to save usage in this session ("lean mode", 
 | Implementation from a settled brief | `sonnet` | `high` |
 | Review seat, a root cause that resisted a first pass | `opus` | `high`, never `xhigh` |
 
-Pass the model and effort when spawning vic-agent. In other harnesses, use the cheapest tier that fits the row. A review panel has one seat. Never use `max`.
+Pass the model and effort when spawning each subagent. In other harnesses, use the cheapest tier that fits the row. A review panel has one seat. Never use `max`.
 
 ## Review panel
 

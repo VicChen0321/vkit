@@ -108,10 +108,6 @@ Nineteen short rules, each its own explicit-only skill named `principle-<name>` 
 
 Explicit-only means the model never loads a skill on its own. Claude Code and Antigravity read `disable-model-invocation: true` from the frontmatter. Codex ignores that field and reads `policy.allow_implicit_invocation: false` from `agents/openai.yaml` instead, so every explicit-only skill ships both.
 
-### Delegate agent (Claude Code)
-
-[`agents/vic-agent.md`](./agents/vic-agent.md) is the subagent vic-mode spawns in Claude Code (`vkit:vic-agent` from the plugin). It reads vic-mode's worker rules before any work and runs on the `opus` alias, which follows the latest Opus, at `high` effort. vic-mode raises one spawn to `xhigh` for review seats and stubborn root causes. Codex and Antigravity use their default subagent with the same brief.
-
 ## How vic-mode adapts to a repository
 
 vkit has no settings file. It works things out in this order:
@@ -122,7 +118,7 @@ vkit has no settings file. It works things out in this order:
 | Forge | `github.com` uses `gh`. Any other host uses whichever of `glab` or `gh` is logged in to it. |
 | Commit language | Your instructions, then the language of the repository's recent commits, then your reply language. |
 | Delegation | Subagents for short, contained pieces. An agent team, when allowed (see below), for long parallel work you may want to watch or steer. |
-| Models | In Claude Code, vic-agent runs on the latest Opus at `high` effort, `xhigh` for review and hard debugging. Elsewhere, subagents doing code or judgment use the session's model. Mechanical work may use a cheaper tier. Never a costlier one unless you ask. In a team, the choice is which agent takes which role. |
+| Models | Subagents doing code or judgment use the session's model, at `high` effort for implementation and `xhigh` for review and hard debugging; mechanical work may use a cheaper tier. Never a costlier one unless you ask. In a team, the choice is which agent takes which role. |
 | Review panel | When you ask, and automatically for concurrency, data migrations, auth or money, and cross-module APIs. Reviewers spread across the vendors you allow, or across models when you allow one vendor. |
 | Integrations | Log search, metrics, a knowledge base, an issue tracker, or chat are used when a skill, MCP server, or CLI for them is available in the session. |
 
