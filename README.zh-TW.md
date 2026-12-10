@@ -22,12 +22,12 @@ vkit 的架構借自 poteto 的 [pstack](https://github.com/cursor/plugins/tree/
 
 ### 用 plugin 安裝
 
-這個 repo 本身就是 plugin，也是各家工具的 marketplace。把 `<owner>` 換成存放它的 GitHub 帳號。
+這個 repo 本身就是 plugin，也是各家工具的 marketplace。它放在 [github.com/VicChen0321/vkit](https://github.com/VicChen0321/vkit)；如果是 fork，把 `VicChen0321` 換成你的帳號。
 
 **Claude Code**
 
 ```text
-/plugin marketplace add <owner>/vkit
+/plugin marketplace add VicChen0321/vkit
 /plugin install vkit@vkit
 ```
 
@@ -36,14 +36,14 @@ plugin 的 skill 會加上命名空間：`/vkit:vic-mode`、`/vkit:principle-pro
 **Codex**
 
 ```sh
-codex plugin marketplace add <owner>/vkit
+codex plugin marketplace add VicChen0321/vkit
 codex plugin add vkit@vkit
 ```
 
 **Antigravity**
 
 ```sh
-agy plugin install https://github.com/<owner>/vkit
+agy plugin install https://github.com/VicChen0321/vkit
 ```
 
 安裝後執行一次 `/setup-vkit`（Claude Code 是 `/vkit:setup-vkit`）。它會檢查 vkit 用到的工具；偵測到是用 plugin 安裝時，會跳過連結的步驟。

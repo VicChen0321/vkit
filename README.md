@@ -20,12 +20,12 @@ Opening pull or merge requests needs `gh` or `glab`. Install vkit as a plugin, o
 
 ### As a plugin
 
-This repository is a plugin and its own marketplace for each harness. Replace `<owner>` with the GitHub account that hosts it.
+This repository is a plugin and its own marketplace for each harness. It lives at [github.com/VicChen0321/vkit](https://github.com/VicChen0321/vkit); for a fork, replace `VicChen0321` with your account.
 
 **Claude Code**
 
 ```text
-/plugin marketplace add <owner>/vkit
+/plugin marketplace add VicChen0321/vkit
 /plugin install vkit@vkit
 ```
 
@@ -34,14 +34,14 @@ Plugin skills are namespaced: `/vkit:vic-mode`, `/vkit:principle-prove-it-works`
 **Codex**
 
 ```sh
-codex plugin marketplace add <owner>/vkit
+codex plugin marketplace add VicChen0321/vkit
 codex plugin add vkit@vkit
 ```
 
 **Antigravity**
 
 ```sh
-agy plugin install https://github.com/<owner>/vkit
+agy plugin install https://github.com/VicChen0321/vkit
 ```
 
 After installing, run `/setup-vkit` (`/vkit:setup-vkit` in Claude Code) once. It checks the tools vkit uses and skips linking when vkit is installed as a plugin.
