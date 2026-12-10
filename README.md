@@ -99,6 +99,9 @@ vic-mode restates the goal and the smallest change that meets it, picks a playbo
 | [runtime-forensics](./skills/vic-mode/playbooks/runtime-forensics.md) | A live process misbehaves: capture a dump or profile, reduce it, diagnose. No fix. |
 | [opening-a-change](./skills/vic-mode/playbooks/opening-a-change.md) | Commits and the pull or merge request. Every playbook ends here. |
 | [babysit](./skills/vic-mode/playbooks/babysit.md) | Take an open pull or merge request to merge-ready on GitHub or GitLab. Never merges. |
+| [pause-safely](./skills/vic-mode/playbooks/pause-safely.md) | Stop on request: a `wip` commit and a resume note another session can pick up. |
+| [session-pickup](./skills/vic-mode/playbooks/session-pickup.md) | Continue work another session started, without redoing it. |
+| [worktree-cleanup](./skills/vic-mode/playbooks/worktree-cleanup.md) | Remove finished worktrees without losing uncommitted or unpushed work. |
 
 ### Principles
 

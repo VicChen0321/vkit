@@ -137,6 +137,9 @@ Open `playbooks/<name>.md`.
 | `runtime-forensics` | A live process misbehaves (leak, busy CPU, stuck threads): capture, reduce, diagnose. No fix. |
 | `opening-a-change` | Commits and the pull or merge request. Every other playbook ends here. |
 | `babysit` | Take an open pull or merge request to merge-ready: conflicts, review threads, CI. Never merges. |
+| `pause-safely` | An explicit request to pause or hand off: a `wip` commit and a resume note. |
+| `session-pickup` | Continue work another session started, from its resume note, branch, or trail. |
+| `worktree-cleanup` | Remove finished worktrees without losing uncommitted or unpushed work. |
 
 No playbook fits → write a short playbook for this task in your reply first (steps, the check each step ends with, what done means), then follow it.
 

@@ -53,7 +53,7 @@ For each finished member: read its report, read its diff in its worktree, and re
 
 Integrate in an order that keeps each step checkable (**sequence-verifiable-units**): merge or cherry-pick one member's branch at a time and run the checks after each. A failed part goes to a fresh brief, with the failure attached, not to a patched-over merge.
 
-Then continue the calling playbook, which ends in `opening-a-change`. Remove the worktrees once their branches are merged or abandoned.
+Then continue the calling playbook, which ends in `opening-a-change`. Remove the worktrees once their branches are merged or abandoned, with vic-mode's `worktree-cleanup` playbook.
 
 ## Reply
 
