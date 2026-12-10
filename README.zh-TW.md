@@ -144,6 +144,16 @@ vkit agent team: claude
 
 想指定分工的話，直接用文字寫，例如「codex: tests」。沒有這一行或沒有 herdr 時，vic-mode 只會使用 subagent。
 
+### 省量模式
+
+如果你的方案用量比較緊，可以在同一個設定檔加這一行，或在 session 裡說「lean mode」：
+
+```text
+vkit usage: lean
+```
+
+vic-mode 仍然會委派工作，讓主 context 保持精簡，但會依工作挑模型：搜尋和跑檢查用 `haiku`，實作用 `sonnet`，審查和難查的 bug 用 `opus`（推理強度 `high`）。審查小組會縮減成一個 reviewer。
+
 ## 變成你自己的
 
 - Fork 之後，把 `vic-mode` 改成你自己的 mode。

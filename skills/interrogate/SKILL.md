@@ -19,7 +19,7 @@ One model's blind spots are often shared by its own reviewers. A panel spread ac
 
 ## 2. Seat the panel
 
-Aim for three reviewers.
+Aim for three reviewers. Under vic-mode's lean usage, or when the user asks for fewer, seat one reviewer on the review row of vic-mode's lean usage table.
 
 - **Agent team allowed** (the gate in `../agent-team/SKILL.md`, step 0): run reviewers as team members through the **agent-team** skill, with this brief and their own worktrees. Prefer allowed agents from a vendor other than yours. When only your own vendor is allowed, vary the model across seats if the CLI accepts a model option, never choosing a costlier one than yours unless the user asks. Fill remaining seats with subagents.
 - **Otherwise**: seat same-harness subagents only. Never start another vendor's CLI because it happens to be installed: the code may not be allowed to leave this vendor. If the harness lets a subagent use a different model, vary it across seats.

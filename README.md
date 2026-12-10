@@ -142,6 +142,16 @@ vkit agent team: claude
 
 Add roles in plain words if you want them, such as "codex: tests". Without that line, or without herdr, vic-mode uses subagents only.
 
+### Lean usage
+
+On a plan with a tight usage limit, add this line to the same instruction file, or say "lean mode" in a session:
+
+```text
+vkit usage: lean
+```
+
+vic-mode still delegates, so the main context stays small, but picks the model per task: `haiku` for searches and checks, `sonnet` for implementation, `opus` at `high` for review and stubborn bugs. A review panel shrinks to one reviewer.
+
 ## Make it yours
 
 - Fork it and rename `vic-mode` to your own mode.

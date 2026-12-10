@@ -102,6 +102,18 @@ vkit names model families, never versions; versions change with each release.
 - In an agent team, the choice is which agent takes which role; each agent runs on its own default model.
 - The user's words and instruction files override all of this.
 
+### Lean usage
+
+Lean usage is on when the user asks to save usage in this session ("lean mode", "save tokens") or an instruction file has the line `vkit usage: lean`. It changes which model each delegate gets, not whether you delegate: keep handing off wide searches and long outputs, because the context window still needs guarding (**guard-the-context-window**).
+
+| Work | Model in Claude Code | Effort |
+|---|---|---|
+| Wide searches, rerunning checks, mechanical edits | `haiku` | default |
+| Implementation from a settled brief | `sonnet` | `high` |
+| Review seat, a root cause that resisted a first pass | `opus` | `high`, never `xhigh` |
+
+Pass the model and effort when spawning vic-agent. In other harnesses, use the cheapest tier that fits the row. A review panel has one seat. Never use `max`.
+
 ## Review panel
 
 A review panel is a set of reviewers given the same brief and asked to break the change, spread across the vendors and models the user allowed. Run the **interrogate** skill (`../interrogate/SKILL.md`) when:
