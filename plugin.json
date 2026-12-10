@@ -7,5 +7,12 @@
     "name": "Vic Chen"
   },
   "license": "MIT",
-  "keywords": ["workflow", "principles", "playbooks", "review", "agent-team"]
+  "keywords": [
+    "workflow",
+    "principles",
+    "playbooks",
+    "review",
+    "agent-team"
+  ],
+  "repository": "https://github.com/VicChen0321/vkit"
 }

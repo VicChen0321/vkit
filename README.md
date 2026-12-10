@@ -158,7 +158,7 @@ vic-mode still delegates, so the main context stays small, but picks the model p
 
 - Fork it and rename `vic-mode` to your own mode.
 - Keep personal preferences (reply language, tools, tone) in your own agent instructions, not here. vkit holds engineering discipline only.
-- Run `/reflect` after a task that taught you something. It routes each lesson to vkit, your own instructions, or the project, and prefers a check over more prose.
+- Run `/reflect` after a task that taught you something. It routes each lesson to vkit, your own instructions, or the project, and prefers a check over more prose. Run it in the session where the task happened. With a plugin install, vkit edits go to your clone, named by a line such as `vkit clone: ~/src/vkit` in your instructions, or reflect asks for it; push and update the plugin to pick them up.
 
 ## Contributing
 
