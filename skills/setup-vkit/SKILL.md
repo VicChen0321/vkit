@@ -17,7 +17,7 @@ vkit writes no settings file. Preferences such as autonomy and commit language c
 Run `command -v` for each tool and report a table of found and missing.
 
 - Required: `bash`, `git`, `rg`, `fd`.
-- To open pull or merge requests: `gh` for GitHub, `glab` for GitLab. Check login with `gh auth status` and `glab auth status`.
+- To open pull or merge requests: `gh` for GitHub, `glab` for GitLab, self-managed hosts included. Check login per host the user's repositories use (the hosts in their `origin` remotes): `gh auth status --hostname <host>`, `glab auth status --hostname <host>`. A failure for a host the user does not use, such as `gitlab.com` by default, is not a problem; say so.
 - Optional, for an agent team: `herdr`, and the agent CLIs the user wants on the team (for example `claude`, `codex`, `agy`). Remind the user that a team runs only where their instructions allow it, with a line such as `vkit agent team: claude, codex, agy` in that machine's user-level `AGENTS.md`. Do not write that line for them.
 
 Do not install anything or log in for the user. Name each missing tool, what it is for, and the install or login command for the user's platform, and let the user run it. Continue with the steps that do not need the missing tools.
