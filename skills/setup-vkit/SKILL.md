@@ -34,8 +34,8 @@ If the user's harnesses read skills from other folders, rerun with `VKIT_MIRROR_
 
 ## 3. Verify
 
-- List the vkit skills linked in each harness folder, and confirm each link resolves to a folder with a `SKILL.md`.
-- Run `<vkit>/scripts/check.sh` and show the result.
+- Clone install: list the vkit skills linked in each harness folder, confirm each link resolves to a folder with a `SKILL.md`, then run `<vkit>/scripts/check.sh` and show the result.
+- Plugin install: list the plugin's skills with the harness (for example `claude plugin details vkit@vkit`), and confirm no harness skills folder also links vkit skills. Skip `check.sh`: it checks a git clone, and a plugin cache is not one.
 
 ## Reply
 
