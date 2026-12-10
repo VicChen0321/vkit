@@ -26,6 +26,14 @@ for skill in skills/*/SKILL.md; do
 	fi
 done
 
+# 1b. Each Claude Code agent's frontmatter names its file and has a description.
+for agent in agents/*.md; do
+	[[ -e "$agent" ]] || continue
+	name="$(rg -m1 -o --no-filename '^name: *(.+)$' -r '$1' "$agent" || true)"
+	[[ "$name" == "$(basename "$agent" .md)" ]] || fail "$agent: frontmatter name '$name' does not match file name"
+	rg -q '^description: *\S' "$agent" || fail "$agent: missing description"
+done
+
 # 2. The principle index in vic-mode matches the principle-* skills.
 indexed="$(rg -o '^- \*\*([a-z0-9-]+)\*\*:' -r '$1' "$vic/SKILL.md" | sort)"
 files="$(for d in skills/principle-*/; do d="${d%/}"; echo "${d#skills/principle-}"; done | sort)"

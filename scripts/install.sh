@@ -7,12 +7,14 @@
 #
 # VKIT_SKILLS_DIR   shared folder (default ~/.agents/skills; Codex reads it directly)
 # VKIT_MIRROR_DIRS  space-separated harness folders (default: Claude Code and Antigravity)
+# VKIT_AGENTS_DIR   Claude Code agents folder (default ~/.claude/agents; used only when its parent exists)
 set -euo pipefail
 
 action="${1:-install}"
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 shared="${VKIT_SKILLS_DIR:-$HOME/.agents/skills}"
 mirrors="${VKIT_MIRROR_DIRS:-$HOME/.claude/skills $HOME/.gemini/config/skills}"
+agents="${VKIT_AGENTS_DIR:-$HOME/.claude/agents}"
 
 status=0
 
@@ -65,5 +67,21 @@ for dir in "$repo"/skills/*/; do
 			;;
 	esac
 done
+
+# Claude Code agents. Other harnesses have no agent file vkit ships.
+if [[ -d "$(dirname "$agents")" ]]; then
+	for file in "$repo"/agents/*.md; do
+		[[ -e "$file" ]] || continue
+		case "$action" in
+			install)
+				mkdir -p "$agents"
+				link "$file" "$agents/$(basename "$file")"
+				;;
+			uninstall)
+				unlink_if_ours "$file" "$agents/$(basename "$file")"
+				;;
+		esac
+	done
+fi
 
 exit "$status"

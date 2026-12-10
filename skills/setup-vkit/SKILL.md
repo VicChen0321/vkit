@@ -26,7 +26,7 @@ Do not install anything or log in for the user. Name each missing tool, what it 
 
 Skip this step when vkit is installed as a plugin, which shows in `<vkit>`'s path: it contains `/plugins/cache/` (Claude Code, Codex) or `/.gemini/config/plugins/` (Antigravity). A plugin cache can hold `scripts/` and even `.git`, so judge by the path, not by those. Linking a clone as well would list every skill twice. Say which install you found.
 
-Otherwise, run `<vkit>/scripts/install.sh install`. It links each skill into `${VKIT_SKILLS_DIR:-~/.agents/skills}` and mirrors it into the harness folders in `VKIT_MIRROR_DIRS` that exist (default `~/.claude/skills` and `~/.gemini/config/skills`).
+Otherwise, run `<vkit>/scripts/install.sh install`. It links each skill into `${VKIT_SKILLS_DIR:-~/.agents/skills}` and mirrors it into the harness folders in `VKIT_MIRROR_DIRS` that exist (default `~/.claude/skills` and `~/.gemini/config/skills`). When `~/.claude` exists, it also links the Claude Code agent `vic-agent` into `${VKIT_AGENTS_DIR:-~/.claude/agents}`.
 
 If a line says `skip`, a file or another link already holds that name. Show it to the user and ask what to do. Never delete or move it yourself.
 
@@ -34,7 +34,7 @@ If the user's harnesses read skills from other folders, rerun with `VKIT_MIRROR_
 
 ## 3. Verify
 
-- List the vkit skills linked in each harness folder, and confirm each link resolves to a folder with a `SKILL.md`.
+- List the vkit skills linked in each harness folder, and confirm each link resolves to a folder with a `SKILL.md`. In Claude Code, confirm `vic-agent` resolves too.
 - Run `<vkit>/scripts/check.sh` and show the result.
 
 ## Reply
