@@ -133,7 +133,10 @@ Open `playbooks/<name>.md`.
 | `feature` | New or changed behavior. |
 | `refactoring` | A change to structure that must keep behavior identical. |
 | `prototype` | A throwaway experiment that settles a design or behavior question. |
+| `perf-issue` | Too slow or too costly: a measured target, a baseline, one change per measurement. |
+| `runtime-forensics` | A live process misbehaves (leak, busy CPU, stuck threads): capture, reduce, diagnose. No fix. |
 | `opening-a-change` | Commits and the pull or merge request. Every other playbook ends here. |
+| `babysit` | Take an open pull or merge request to merge-ready: conflicts, review threads, CI. Never merges. |
 
 No playbook fits → write a short playbook for this task in your reply first (steps, the check each step ends with, what done means), then follow it.
 

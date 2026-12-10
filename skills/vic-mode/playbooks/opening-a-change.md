@@ -36,4 +36,4 @@ Before pushing, follow vic-mode's Autonomy section. By default, show the branch,
   - `## Verification`: the commands you ran and what they showed.
 - Put long logs and tables in a comment or a file and link them.
 
-**Reply:** the link, or the branch and the reason it was not opened.
+**Reply:** the link, or the branch and the reason it was not opened. To follow the request to merge-ready, offer the `babysit` playbook.
