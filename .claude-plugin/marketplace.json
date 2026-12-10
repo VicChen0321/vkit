@@ -1,0 +1,14 @@
+{
+  "name": "vkit",
+  "owner": {
+    "name": "Vic Chen"
+  },
+  "description": "vkit: harness-neutral agent skills for rigorous engineering.",
+  "plugins": [
+    {
+      "name": "vkit",
+      "source": "./",
+      "description": "Harness-neutral agent skills for rigorous engineering: playbooks, named principles, proof on the real artifact, and opt-in agent teams."
+    }
+  ]
+}

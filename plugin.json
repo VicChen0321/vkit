@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vkit",
+  "version": "0.1.0",
+  "description": "Harness-neutral agent skills for rigorous engineering: playbooks, named principles, proof on the real artifact, and opt-in agent teams.",
+  "author": {
+    "name": "Vic Chen"
+  },
+  "license": "MIT",
+  "keywords": ["workflow", "principles", "playbooks", "review", "agent-team"]
+}

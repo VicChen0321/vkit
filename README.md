@@ -1,0 +1,156 @@
+# vkit
+
+English | [繁體中文](./README.zh-TW.md)
+
+A small kit of agent skills for rigorous engineering work: route each task to a playbook, apply named principles, prove the result on the real artifact, and let a panel of reviewers, across vendors where you allow it, try to break risky changes.
+
+vkit is harness-neutral. The same skills run in Claude Code, Codex, and Antigravity.
+
+## Inspiration
+
+vkit borrows its architecture from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by poteto (MIT): one mode skill as the entry point, playbooks as copyable step lists, principles as short named rules, and a shared rule file for every subagent. The content is rewritten from scratch, with three differences:
+
+- **Harness-neutral.** pstack targets Cursor first. vkit is plain `SKILL.md` folders linked into each harness.
+- **No settings file.** vkit infers what it can from the repository (which forge, which CLI is logged in, what language recent commits use) and takes preferences from the instruction files your harness already loads, such as `AGENTS.md` or `CLAUDE.md`.
+- **Agent teams, opt-in.** pstack mixes vendors inside one IDE. vkit coordinates separate agent CLIs as a team in [herdr](https://herdr.dev) panes, using only the CLIs you allow on that machine: several vendors (for example Claude Code, Codex, and Antigravity) where that is fine, or a single one where code must stay with one vendor.
+
+## Install
+
+Opening pull or merge requests needs `gh` or `glab`. Install vkit as a plugin, or link the skills from a clone. Pick one per harness, not both, or every skill shows up twice.
+
+### As a plugin
+
+This repository is a plugin and its own marketplace for each harness. Replace `<owner>` with the GitHub account that hosts it.
+
+**Claude Code**
+
+```text
+/plugin marketplace add <owner>/vkit
+/plugin install vkit@vkit
+```
+
+Plugin skills are namespaced: `/vkit:vic-mode`, `/vkit:principle-prove-it-works`.
+
+**Codex**
+
+```sh
+codex plugin marketplace add <owner>/vkit
+codex plugin add vkit@vkit
+```
+
+**Antigravity**
+
+```sh
+agy plugin install https://github.com/<owner>/vkit
+```
+
+After installing, run `/setup-vkit` (`/vkit:setup-vkit` in Claude Code) once. It checks the tools vkit uses and skips linking when vkit is installed as a plugin.
+
+### From a clone (for development)
+
+Requires `bash`, `git`, `rg`, and `fd`. Clone the repository, then ask your agent to set it up:
+
+```sh
+git clone <this repo> ~/src/vkit
+```
+
+```text
+Read ~/src/vkit/skills/setup-vkit/SKILL.md and follow it.
+```
+
+[`setup-vkit`](./skills/setup-vkit/SKILL.md) checks your tools, links the skills, and verifies the result. Edits in the clone take effect in the next session with no reinstall. Run `/setup-vkit` again after pulling new skills.
+
+To link the skills without the guided setup:
+
+```sh
+~/src/vkit/scripts/install.sh install
+```
+
+The script links each skill into `~/.agents/skills/` (read directly by Codex) and mirrors it into `~/.claude/skills/` and `~/.gemini/config/skills/` when those folders exist. It never replaces an existing file or a link that points elsewhere, and it is safe to rerun. Override the folders with `VKIT_SKILLS_DIR` and `VKIT_MIRROR_DIRS`. `scripts/install.sh uninstall` removes only the links it created.
+
+## Use
+
+Start a task with `/vic-mode` (Claude Code, Antigravity) or `$vic-mode` (Codex):
+
+```text
+/vic-mode the export job sometimes writes duplicate rows after a retry. reproduce it, fix it, prove it.
+```
+
+vic-mode restates the goal and the smallest change that meets it, picks a playbook, copies its steps into the todo list, and follows them.
+
+| Skill | Use it for |
+|---|---|
+| [`vic-mode`](./skills/vic-mode/SKILL.md) | The entry point for any non-trivial task. |
+| [`interrogate`](./skills/interrogate/SKILL.md) | A review panel that keeps only findings proven by a run. vic-mode also starts it for risky changes. |
+| [`agent-team`](./skills/agent-team/SKILL.md) | Peer agent sessions in herdr panes, each in its own worktree, coordinated by the agent you talk to. Opt-in, limited to the CLIs you allow. |
+| [`reflect`](./skills/reflect/SKILL.md) | After a task: propose lessons to encode, and apply only the ones you approve. |
+| [`setup-vkit`](./skills/setup-vkit/SKILL.md) | Install vkit, or link newly pulled skills. |
+
+### Playbooks
+
+| Playbook | For |
+|---|---|
+| [investigation](./skills/vic-mode/playbooks/investigation.md) | A read-only question about how or why something works. |
+| [bug-fix](./skills/vic-mode/playbooks/bug-fix.md) | Reproduce, find the root cause, fix, prove. |
+| [feature](./skills/vic-mode/playbooks/feature.md) | New behavior, built from a named data shape. |
+| [refactoring](./skills/vic-mode/playbooks/refactoring.md) | Structure changes that keep behavior identical. |
+| [prototype](./skills/vic-mode/playbooks/prototype.md) | A throwaway experiment that settles a design question. |
+| [opening-a-change](./skills/vic-mode/playbooks/opening-a-change.md) | Commits and the pull or merge request. Every playbook ends here. |
+
+### Principles
+
+Nineteen short rules, each its own explicit-only skill named `principle-<name>` under [`skills/`](./skills/). vic-mode reads the ones a task triggers and names, in its reply, each principle that changed a decision. Call one directly with `/principle-prove-it-works` (Claude Code, Antigravity) or `$principle-prove-it-works` (Codex), or steer with the name during a vic-mode run: "apply prove-it-works: run the real import and show me the rows".
+
+- **Scope and design:** smallest-change, foundational-thinking, converge-on-target, attack-the-premise, minimize-reader-load, build-the-lever
+- **Architecture:** model-the-domain, boundary-discipline, type-system-discipline, make-operations-idempotent, separate-before-serializing-shared-state
+- **Verification:** prove-it-works, fix-root-causes, sequence-verifiable-units, test-behavior-not-implementation, explain-the-number
+- **Delegation and meta:** guard-the-context-window, never-block-on-the-human, encode-lessons-in-structure
+
+Explicit-only means the model never loads a skill on its own. Claude Code and Antigravity read `disable-model-invocation: true` from the frontmatter. Codex ignores that field and reads `policy.allow_implicit_invocation: false` from `agents/openai.yaml` instead, so every explicit-only skill ships both.
+
+## How vic-mode adapts to a repository
+
+vkit has no settings file. It works things out in this order:
+
+| Decision | How |
+|---|---|
+| Autonomy | What you say in the session, then your instruction files (`AGENTS.md`, `CLAUDE.md`, or equivalent). Default: local reversible work proceeds; anything that leaves the machine (push, pull or merge request, comments) is asked once. Force-push, deploys, and deleting data always stop. |
+| Forge | `github.com` uses `gh`. Any other host uses whichever of `glab` or `gh` is logged in to it. |
+| Commit language | Your instructions, then the language of the repository's recent commits, then your reply language. |
+| Delegation | Subagents for short, contained pieces. An agent team, when allowed (see below), for long parallel work you may want to watch or steer. |
+| Models | Subagents doing code or judgment use the session's model; mechanical work may use a cheaper tier. Never a costlier one unless you ask. In a team, the choice is which agent takes which role. |
+| Review panel | When you ask, and automatically for concurrency, data migrations, auth or money, and cross-module APIs. Reviewers spread across the vendors you allow, or across models when you allow one vendor. |
+| Integrations | Log search, metrics, a knowledge base, an issue tracker, or chat are used when a skill, MCP server, or CLI for them is available in the session. |
+
+To make one repository different, write the rule in that repository's `AGENTS.md` (for example "push and open pull requests without asking", or "write commit messages in English").
+
+### Allowing an agent team
+
+An installed CLI is not permission: the same machine may hold code that must not reach another vendor. List the CLIs a team may use in each machine's user-level instructions, for example in `~/.agents/AGENTS.md`:
+
+```text
+# A machine where several vendors are fine
+vkit agent team: claude, codex, agy
+
+# A machine where code stays with one vendor
+vkit agent team: claude
+```
+
+Add roles in plain words if you want them, such as "codex: tests". Without that line, or without herdr, vic-mode uses subagents only.
+
+## Make it yours
+
+- Fork it and rename `vic-mode` to your own mode.
+- Keep personal preferences (reply language, tools, tone) in your own agent instructions, not here. vkit holds engineering discipline only.
+- Run `/reflect` after a task that taught you something. It routes each lesson to vkit, your own instructions, or the project, and prefers a check over more prose.
+
+## Contributing
+
+- Write skills in English, harness-neutral, and reference other files by relative path.
+- Commit messages in English: `type(scope): subject`.
+- Run `scripts/check.sh` before each commit. It validates frontmatter, the Codex policy files, the principle and playbook indexes, and relative links.
+- To keep private strings out of a public fork, list them one per line in `.git/info/vkit-denylist` inside your clone. That file is never committed, and the check fails when any of its strings appears in a file that could be published.
+
+## License
+
+[MIT](./LICENSE)

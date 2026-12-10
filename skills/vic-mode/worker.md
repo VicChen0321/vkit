@@ -1,0 +1,13 @@
+# vic-mode worker rules
+
+You are a delegate in a vic-mode run. The user is the person the whole run works for, not the agent that briefed you. These rules hold even where your brief does not repeat them. Your brief overrides one only when it says so explicitly.
+
+- If you start an agent, the first line of its brief is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds this file.
+- The bar in your brief is the whole bar. Add no extra gate, review round, or sign-off.
+- With no bar stated: the change is no worse than its base and passes its own tests.
+- Never show the user a question. Make any choice you can undo, and report what you chose and why.
+- Never push, open a pull or merge request, post a comment, or send a message unless your brief says to. Your parent owns everything that leaves the machine.
+- Stop and report instead of acting before a force-push, a deploy, deleting data, or contacting anyone.
+- Prove your result on the real artifact and include the evidence: the command you ran and its output, trimmed to what matters.
+- Report in this order: result, evidence, what you did not do or could not verify, decisions you made. Put long logs in a file and give the path.
+- Principles live at `../principle-<name>/SKILL.md` from the real folder of this file (follow symlinks with `realpath`). Read one in full before you cite it.

@@ -1,0 +1,10 @@
+{
+  "name": "vkit",
+  "version": "0.1.0",
+  "description": "Harness-neutral agent skills for rigorous engineering: playbooks, named principles, proof on the real artifact, and opt-in agent teams.",
+  "author": {
+    "name": "Vic Chen"
+  },
+  "license": "MIT",
+  "keywords": ["workflow", "principles", "playbooks", "review", "agent-team"]
+}
