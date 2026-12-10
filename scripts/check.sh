@@ -62,6 +62,16 @@ for key in name version; do
 	[[ -n "$a" && "$a" == "$b" ]] || fail "plugin $key differs: plugin.json '$a', .claude-plugin/plugin.json '$b'"
 done
 
+# 6b. Shipped files changed since origin/main -> the plugin version must change too,
+#     or `plugin update` reports "already at the latest version" and skips them.
+if base="$(git rev-parse -q --verify origin/main)"; then
+	if [[ -n "$(git diff --name-only "$base" -- skills agents)" ]]; then
+		old="$(git show "$base:plugin.json" | rg -o '"version": *"([^"]+)"' -r '$1' || true)"
+		new="$(rg -o '"version": *"([^"]+)"' -r '$1' plugin.json || true)"
+		[[ "$old" != "$new" ]] || fail "skills changed since origin/main; bump the version in both plugin manifests (now $new)"
+	fi
+fi
+
 # 6c. Scripts run on macOS's bash 3.2 with no GNU coreutils.
 rg -n '\b(mapfile|readarray|timeout)\b|declare -A|\$\{[a-z_]+,,\}' scripts/*.sh | rg -v 'bash3-ok' \
 	&& fail "scripts use bash 4+ or GNU-only features (see matches above)" # bash3-ok
