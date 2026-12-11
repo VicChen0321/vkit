@@ -118,7 +118,7 @@ Pass the model and effort when spawning each subagent. In other harnesses, use t
 A review panel is a set of reviewers given the same brief and asked to break the change, spread across the vendors and models the user allowed. Run the **interrogate** skill (`../interrogate/SKILL.md`) when:
 
 - the user asks for it, or
-- the change touches any of: concurrency or shared state, persisted data or schema migrations, authentication, authorization or money, or a public API used across modules.
+- the change touches any of: concurrency or shared state, persisted data or schema migrations, authentication, authorization or money, a public API used across modules, or a trust boundary (see Non-negotiables). A trust boundary change gets a security seat on the panel.
 
 ## Integrations
 
