@@ -9,6 +9,7 @@ A defect. Every line you ship traces to evidence from a real run. A change that 
 5. Write a failing test that captures the bug when a test can reach it cheaply. Then the smallest fix that the evidence justifies (**smallest-change**).
 6. Verify on the original surface. The original reproduction now passes. A passing unit test alone is not proof the bug is gone.
 7. Revert any instrumentation and any change that the evidence did not support.
-8. Order commits: the failing test first, the fix on top (**sequence-verifiable-units**). Run `opening-a-change`.
+8. A security defect (injection, broken authorization, a leaked secret or personal data) also gets: a test that performs the attack and is refused after the fix; a search for the same pattern elsewhere in the repository (`rg` the vulnerable call or the missing check), with each other occurrence fixed or listed in the reply; and **interrogate** with the security seat. Never describe the exploit in a public commit message or request before the fix is released; say "fix(<scope>): validate <input>" and keep details for the private channel the project uses. Push the attack test and the fix together.
+9. Order commits: the failing test first, the fix on top (**sequence-verifiable-units**). Run `opening-a-change`.
 
-**Reply:** what was broken, the root cause, the fix, and the reproduction output before and after.
+**Reply:** what was broken, the root cause, the fix, and the reproduction output before and after. For a security defect, add the other occurrences found and their state.

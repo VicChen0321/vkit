@@ -16,7 +16,8 @@ Write commit messages and the request text in the first language that applies:
 - Small commits in an order that proves itself: a failing test before its fix, a pure move before the edit that relies on it (**sequence-verifiable-units**).
 - Title: `type(scope): subject`. Types: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `build`, `ci`, `chore`. Name the real symbol or module when one carries the change. If the repository already uses another convention, follow it instead.
 - Body only when the title cannot carry the why.
-- Run the repository's own format, lint, and test commands before each commit.
+- Run the repository's own format, lint, and test commands before each commit. When the repository runs security scanners (static analysis, dependency audit, secret scan), run them too and treat new findings as failures.
+- Before each commit, check the staged diff for secrets: keys, tokens, passwords, connection strings, private keys, and personal data in fixtures. Use a secret scanner when one is installed; otherwise search the diff (`git diff --cached`) for those patterns. A hit stops the commit. A secret that was ever pushed is burned: tell the user to rotate it, since deleting it from history does not unpublish it.
 
 ## The request
 
@@ -33,6 +34,7 @@ Before pushing, follow vic-mode's Autonomy section. By default, show the branch,
   - `## What changed`
   - `## Tradeoffs`: only rejected alternatives a reviewer would otherwise ask about.
   - `## Blast radius`: what else this could affect.
+  - `## Security`: only when the change crosses a trust boundary. The entry points, who may call them, how input is validated and authorization checked, and the tests that try the attacks.
   - `## Verification`: the commands you ran and what they showed.
 - Put long logs and tables in a comment or a file and link them.
 
