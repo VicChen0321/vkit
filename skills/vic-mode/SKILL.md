@@ -16,6 +16,7 @@ Every path below is relative to the folder that holds this file. Resolve that fo
 ## Non-negotiables
 
 - Code → name the data shape first. A change that crosses a module or public API boundary → settle the caller's usage and the types before the body.
+- Code that crosses a trust boundary → read **treat-input-as-hostile** before writing it. A trust boundary is a new or changed entry point (endpoint, handler, consumer, job reading external files), an authorization check, or code that handles secrets or personal data.
 - A question you could settle by running something → run it (see `playbooks/prototype.md`) instead of asking.
 - Done means proven on the real artifact (**prove-it-works**). "It compiles" and "tests I did not run" are not evidence.
 - Every claim in the reply carries its evidence or a label: measured, inferred, or guess.
@@ -41,6 +42,7 @@ Read the principle in full before you apply it, then name in your reply each pri
 - **model-the-domain**: stateful logic or the same branching repeated across files.
 - **boundary-discipline**: validation, error handling, or adapters to external systems.
 - **type-system-discipline**: designing types or signatures in a typed language.
+- **treat-input-as-hostile**: external input, queries or commands built from data, authorization, secrets, personal data.
 - **make-operations-idempotent**: commands, jobs, or handlers that can be retried or crash midway.
 - **separate-before-serializing-shared-state**: concurrent actors that might write the same thing.
 

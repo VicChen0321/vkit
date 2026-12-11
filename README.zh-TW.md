@@ -107,10 +107,10 @@ vic-mode 會重述目標和能達成目標的最小改動，然後挑一個 play
 
 ### 原則
 
-19 條短規則，每條都是只能明確呼叫的獨立 skill，名稱是 `principle-<name>`，放在 [`skills/`](./skills/)。vic-mode 會讀任務觸發到的原則，並在回覆中說明每條原則改變了哪個決定。你可以直接呼叫，例如 `/principle-prove-it-works`（Claude Code、Antigravity）或 `$principle-prove-it-works`（Codex）；也可以在 vic-mode 執行中用名字引導，例如「apply prove-it-works：實際跑一次匯入，給我看寫進去的資料」。
+20 條短規則，每條都是只能明確呼叫的獨立 skill，名稱是 `principle-<name>`，放在 [`skills/`](./skills/)。vic-mode 會讀任務觸發到的原則，並在回覆中說明每條原則改變了哪個決定。你可以直接呼叫，例如 `/principle-prove-it-works`（Claude Code、Antigravity）或 `$principle-prove-it-works`（Codex）；也可以在 vic-mode 執行中用名字引導，例如「apply prove-it-works：實際跑一次匯入，給我看寫進去的資料」。
 
 - **範圍與設計：** smallest-change、foundational-thinking、converge-on-target、attack-the-premise、minimize-reader-load、build-the-lever
-- **架構：** model-the-domain、boundary-discipline、type-system-discipline、make-operations-idempotent、separate-before-serializing-shared-state
+- **架構：** model-the-domain、boundary-discipline、type-system-discipline、treat-input-as-hostile、make-operations-idempotent、separate-before-serializing-shared-state
 - **驗證：** prove-it-works、fix-root-causes、sequence-verifiable-units、test-behavior-not-implementation、explain-the-number
 - **委派與後設：** guard-the-context-window、never-block-on-the-human、encode-lessons-in-structure
 

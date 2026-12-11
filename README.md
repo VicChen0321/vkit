@@ -105,10 +105,10 @@ vic-mode restates the goal and the smallest change that meets it, picks a playbo
 
 ### Principles
 
-Nineteen short rules, each its own explicit-only skill named `principle-<name>` under [`skills/`](./skills/). vic-mode reads the ones a task triggers and names, in its reply, each principle that changed a decision. Call one directly with `/principle-prove-it-works` (Claude Code, Antigravity) or `$principle-prove-it-works` (Codex), or steer with the name during a vic-mode run: "apply prove-it-works: run the real import and show me the rows".
+Twenty short rules, each its own explicit-only skill named `principle-<name>` under [`skills/`](./skills/). vic-mode reads the ones a task triggers and names, in its reply, each principle that changed a decision. Call one directly with `/principle-prove-it-works` (Claude Code, Antigravity) or `$principle-prove-it-works` (Codex), or steer with the name during a vic-mode run: "apply prove-it-works: run the real import and show me the rows".
 
 - **Scope and design:** smallest-change, foundational-thinking, converge-on-target, attack-the-premise, minimize-reader-load, build-the-lever
-- **Architecture:** model-the-domain, boundary-discipline, type-system-discipline, make-operations-idempotent, separate-before-serializing-shared-state
+- **Architecture:** model-the-domain, boundary-discipline, type-system-discipline, treat-input-as-hostile, make-operations-idempotent, separate-before-serializing-shared-state
 - **Verification:** prove-it-works, fix-root-causes, sequence-verifiable-units, test-behavior-not-implementation, explain-the-number
 - **Delegation and meta:** guard-the-context-window, never-block-on-the-human, encode-lessons-in-structure
 
