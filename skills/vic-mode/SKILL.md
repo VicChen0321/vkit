@@ -138,6 +138,7 @@ Open `playbooks/<name>.md`.
 | `refactoring` | A change to structure that must keep behavior identical. |
 | `prototype` | A throwaway experiment that settles a design or behavior question. |
 | `perf-issue` | Too slow or too costly: a measured target, a baseline, one change per measurement. |
+| `hillclimb` | One metric improved over many attempts (build time, size, flake rate, an eval score): a frozen measurement, keep or revert each change. |
 | `runtime-forensics` | A live process misbehaves (leak, busy CPU, stuck threads): capture, reduce, diagnose. No fix. |
 | `opening-a-change` | Commits and the pull or merge request. Every other playbook ends here. |
 | `babysit` | Take an open pull or merge request to merge-ready: conflicts, review threads, CI. Never merges. |
