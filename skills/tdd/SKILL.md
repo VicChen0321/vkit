@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 TDD is a way to write code, not a kind of task. It runs inside whichever task you are doing, usually a feature, sometimes the fix step of a bug fix. The test is the first caller of the code, so writing it first is where the interface gets designed. A bug fix's regression test is different: it is evidence that a defect existed and is gone, and the `bug-fix` playbook owns it.
 
-When this skill runs inside vic-mode, the playbook still owns the task. TDD replaces only the build steps: in `feature`, the steps from naming the data shape through building and testing.
+When this skill runs inside vic-mode, the playbook still owns the task. TDD replaces only how the code is built and tested: in `feature`, the build and test steps. The data shape, the threat pass, and the parallelism plan still come first, and each threat pass item becomes a line on the test list.
 
 ## 1. Write the test list
 
