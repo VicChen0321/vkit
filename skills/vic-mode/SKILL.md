@@ -22,6 +22,7 @@ Every path below is relative to the folder that holds this file. Resolve that fo
 - Every claim in the reply carries its evidence or a label: measured, inferred, or guess.
 - A measured number → **explain-the-number** before reporting it.
 - Every change ends with `playbooks/opening-a-change.md`, which owns commits, pull or merge requests, and their language.
+- Every wait (loop, poll, or watch) has a deadline and exits on both the success and the failure end state. Check for leftover waits before you stop.
 - A lesson worth keeping → suggest `/reflect` at the end. Never edit vkit itself mid-task.
 
 ## Principles
