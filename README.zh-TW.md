@@ -84,6 +84,7 @@ vic-mode 會重述目標和能達成目標的最小改動，然後挑一個 play
 |---|---|
 | [`vic-mode`](./skills/vic-mode/SKILL.md) | 任何非小事的任務的入口。 |
 | [`interrogate`](./skills/interrogate/SKILL.md) | 審查小組，只保留能用實際執行證明的問題。改動有風險時，vic-mode 也會自動啟動它。 |
+| [`arena`](./skills/arena/SKILL.md) | 比稿：多個候選做同一個設計，用事先定好的評分標準挑一個當基底，再把其他候選的優點移植進去。 |
 | [`agent-team`](./skills/agent-team/SKILL.md) | 在 herdr pane 裡協作的多個 agent session，各自使用獨立的 worktree，由你正在對話的 agent 協調。需明確開啟，而且只用你允許的 CLI。 |
 | [`tdd`](./skills/tdd/SKILL.md) | 在任何任務裡用測試驅動開發：從 caller 的角度先寫會失敗的測試，寫出剛好讓它通過的程式，再在全綠的狀態下整理。 |
 | [`reflect`](./skills/reflect/SKILL.md) | 任務結束後，提出值得記下的教訓，只套用你核准的部分。 |

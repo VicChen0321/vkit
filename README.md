@@ -82,6 +82,7 @@ vic-mode restates the goal and the smallest change that meets it, picks a playbo
 |---|---|
 | [`vic-mode`](./skills/vic-mode/SKILL.md) | The entry point for any non-trivial task. |
 | [`interrogate`](./skills/interrogate/SKILL.md) | A review panel that keeps only findings proven by a run. vic-mode also starts it for risky changes. |
+| [`arena`](./skills/arena/SKILL.md) | A bakeoff: several candidates attempt the same design, a rubric fixed in advance picks a base, and the best parts of the others are grafted in. |
 | [`agent-team`](./skills/agent-team/SKILL.md) | Peer agent sessions in herdr panes, each in its own worktree, coordinated by the agent you talk to. Opt-in, limited to the CLIs you allow. |
 | [`tdd`](./skills/tdd/SKILL.md) | Test-driven development inside any task: a failing test from the caller's side, the least code that passes, a cleanup under green. |
 | [`reflect`](./skills/reflect/SKILL.md) | After a task: propose lessons to encode, and apply only the ones you approve. |

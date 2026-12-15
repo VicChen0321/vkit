@@ -18,6 +18,7 @@ Every path below is relative to the folder that holds this file. Resolve that fo
 - Code → name the data shape first. A change that crosses a module or public API boundary → settle the caller's usage and the types before the body.
 - Code that crosses a trust boundary → read **treat-input-as-hostile** before writing it. A trust boundary is a new or changed entry point (endpoint, handler, consumer, job reading external files), an authorization check, or code that handles secrets or personal data.
 - The user asks for TDD or test-first → run the **tdd** skill (`../tdd/SKILL.md`) inside the task's playbook. It replaces the build steps, not the playbook.
+- A design you will keep that is contested or costly to get wrong (an API, a schema, a data model, a design document) → run the **arena** skill (`../arena/SKILL.md`) when the user asks for it or a sketch comparison did not settle it. A question a throwaway run can settle goes to `prototype` instead.
 - A question you could settle by running something → run it (see `playbooks/prototype.md`) instead of asking.
 - Done means proven on the real artifact (**prove-it-works**). "It compiles" and "tests I did not run" are not evidence.
 - Every claim in the reply carries its evidence or a label: measured, inferred, or guess.
