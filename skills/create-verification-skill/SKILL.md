@@ -1,6 +1,6 @@
 ---
 name: create-verification-skill
-description: Generates a project-local skill that drives the real app the way a user does - launch, health check, drive a feature, capture evidence, clean up - plus a map of the app's user-facing features. Proves the generated skill by running it once. Use for /create-verification-skill, "make a verify skill for this repo", or when proving changes on the real artifact keeps costing setup time.
+description: Generates a project-local skill that drives the real app the way a user does (launch, health check, drive a feature, capture evidence, clean up), plus a map of the app's user-facing features. Proves the generated skill by running it once. Use for /create-verification-skill, "make a verify skill for this repo", or when proving changes on the real artifact keeps costing setup time.
 disable-model-invocation: true
 ---
 

@@ -90,6 +90,7 @@ vic-mode restates the goal and the smallest change that meets it, picks a playbo
 | [`create-verification-skill`](./skills/create-verification-skill/SKILL.md) | Generate a project-local skill that launches and drives the real app like a user and captures evidence, then prove it by running it once. |
 | [`reflect`](./skills/reflect/SKILL.md) | After a task: propose lessons to encode, and apply only the ones you approve. |
 | [`correct`](./skills/correct/SKILL.md) | Make the mistakes agents keep repeating in a repository impossible: architecture, types, a check, a test, and written rules last. |
+| [`unslop`](./skills/unslop/SKILL.md) | Cut machine-written tells from any prose, in English and Chinese. vic-mode applies it to replies, commits, request bodies, and documents. |
 | [`setup-vkit`](./skills/setup-vkit/SKILL.md) | Install vkit, or link newly pulled skills. |
 
 ### Playbooks
@@ -166,7 +167,7 @@ vic-mode still delegates, so the main context stays small, but picks the model p
 ## Make it yours
 
 - Fork it and rename `vic-mode` to your own mode.
-- Keep personal preferences (reply language, tools, tone) in your own agent instructions, not here. vkit holds engineering discipline only.
+- Keep personal preferences (reply language, tools) in your own agent instructions, not here. vkit holds engineering discipline, and writing discipline through the `unslop` skill.
 - Run `/reflect` after a task that taught you something. It routes each lesson to vkit, your own instructions, or the project, and prefers a check over more prose. Run it in the session where the task happened. With a plugin install, vkit edits go to your clone, named by a line such as `vkit clone: ~/src/vkit` in your instructions, or reflect asks for it; push and update the plugin to pick them up.
 
 ## Contributing

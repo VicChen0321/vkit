@@ -27,7 +27,7 @@ ts	phase	decision	why	evidence	result
 ## Writing rows
 
 - Write a row at each decision point, not each action: a fork taken, a unit finished with its check result, a pivot or revert with what triggered it, a blocker, a fixed gate. In a loop, one row per attempt.
-- Write it the way you would tell a teammate what you did. Concrete actions, plain words.
+- Write it the way you would tell a teammate what you did. Concrete actions, plain words (**unslop**).
 - Append only. A wrong call gets a new row that supersedes it; never edit or delete a row.
 - Strip tabs and newlines from cells. Prefix a cell that starts with `=`, `+`, `-`, or `@` with a single quote, so a spreadsheet does not run it as a formula.
 - When a session continues a log another session wrote, read the last rows first, then add a row with phase `start` that names this session.

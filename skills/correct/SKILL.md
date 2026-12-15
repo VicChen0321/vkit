@@ -1,6 +1,6 @@
 ---
 name: correct
-description: Finds the mistakes agents keep repeating in a repository and makes each one impossible - through architecture first, then types, then a check whose error names the fix, then a test, and written rules last. Proves every new check fails on a real past mistake. Use for /correct, "agents keep doing X here", or "stop this from happening again".
+description: Finds the mistakes agents keep repeating in a repository and makes each one impossible. It works through architecture first, then types, then a check whose error names the fix, then a test, and written rules last. Proves every new check fails on a real past mistake. Use for /correct, "agents keep doing X here", or "stop this from happening again".
 disable-model-invocation: true
 ---
 

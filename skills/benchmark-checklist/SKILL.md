@@ -1,6 +1,6 @@
 ---
 name: benchmark-checklist
-description: Vets a performance number before anyone trusts it. Seven questions answered from runs, not from reading code - the limiter, tuning, physical limits, errors, repeatability, end-to-end relevance, and whether the work happened at all. Use for /benchmark-checklist, before reporting a speedup or regression, choosing between libraries or configs, or freezing a perf-issue baseline or hillclimb harness.
+description: Vets a performance number before anyone trusts it. Seven questions answered from runs, not from reading code. They cover the limiter, tuning, physical limits, errors, repeatability, end-to-end relevance, and whether the work happened at all. Use for /benchmark-checklist, before reporting a speedup or regression, choosing between libraries or configs, or freezing a perf-issue baseline or hillclimb harness.
 disable-model-invocation: true
 ---
 

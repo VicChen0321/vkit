@@ -22,6 +22,7 @@ Every path below is relative to the folder that holds this file. Resolve that fo
 - A question you could settle by running something → run it (see `playbooks/prototype.md`) instead of asking.
 - Done means proven on the real artifact (**prove-it-works**). "It compiles" and "tests I did not run" are not evidence. When the repository has a `verify-<app>` skill, use it for that proof. When the proof keeps costing the same setup, suggest `/create-verification-skill`.
 - Every claim in the reply carries its evidence or a label: measured, inferred, or guess.
+- Prose, your reply included → write it through the **unslop** skill (`../unslop/SKILL.md`). That covers reports, commit messages, request bodies, review replies, documents, and decision log rows.
 - A measured number → **explain-the-number** before reporting it. A performance number (latency, throughput, memory, cost) also goes through the **benchmark-checklist** skill (`../benchmark-checklist/SKILL.md`).
 - Every change ends with `playbooks/opening-a-change.md`, which owns commits, pull or merge requests, and their language.
 - Long or unattended work (a run of hours, an agent team, a loop) → keep a decision log per `decision-log.md`, and end the reply with its Attention section.
@@ -154,4 +155,4 @@ No playbook fits → for large, multi-part, or unattended work, run `figure-it-o
 
 ## Reply
 
-Lead with what changed for the user. Short declarative sentences. Evidence or a label on every claim. Never hand the user a check you could have run. List anything that waits on the user at the end, each item answerable from the reply alone.
+Lead with what changed for the user. Write it through **unslop**. Evidence or a label on every claim. Never hand the user a check you could have run. List anything that waits on the user at the end, each item answerable from the reply alone.

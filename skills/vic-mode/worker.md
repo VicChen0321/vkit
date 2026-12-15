@@ -11,5 +11,5 @@ You are a delegate in a vic-mode run. The user is the person the whole run works
 - Stop and report instead of acting before a force-push, a deploy, deleting data, or contacting anyone.
 - Every wait (loop, poll, or watch) has a deadline and exits on both the success and the failure end state. Check for leftover waits before you stop.
 - Prove your result on the real artifact and include the evidence: the command you ran and its output, trimmed to what matters.
-- Report in this order: result, evidence, what you did not do or could not verify, decisions you made. Put long logs in a file and give the path.
+- Report in this order: result, evidence, what you did not do or could not verify, decisions you made. Write the report through the unslop skill at `../unslop/SKILL.md` from the real folder of this file. Put long logs in a file and give the path.
 - Principles live at `../principle-<name>/SKILL.md` from the real folder of this file (follow symlinks with `realpath`). Read one in full before you cite it.

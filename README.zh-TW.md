@@ -92,6 +92,7 @@ vic-mode 會重述目標和能達成目標的最小改動，然後挑一個 play
 | [`create-verification-skill`](./skills/create-verification-skill/SKILL.md) | 為專案產生自己的驗證 skill：像使用者一樣啟動、操作真正的 app 並留下證據，產生後實際跑一次證明可用。 |
 | [`reflect`](./skills/reflect/SKILL.md) | 任務結束後，提出值得記下的教訓，只套用你核准的部分。 |
 | [`correct`](./skills/correct/SKILL.md) | 讓 agent 在 repo 裡反覆犯的錯不可能再發生：依序用架構、型別、檢查、測試，最後才寫成文字規則。 |
+| [`unslop`](./skills/unslop/SKILL.md) | 刪掉文字裡的 AI 腔，中英文都適用。vic-mode 會套用在回覆、commit、PR 內容和文件上。 |
 | [`setup-vkit`](./skills/setup-vkit/SKILL.md) | 安裝 vkit，或連結新 pull 下來的 skill。 |
 
 ### Playbook
@@ -168,7 +169,7 @@ vic-mode 仍然會委派工作，讓主 context 保持精簡，但會依工作�
 ## 變成你自己的
 
 - Fork 之後，把 `vic-mode` 改成你自己的 mode。
-- 個人偏好（回覆語言、慣用工具、語氣）放在你自己的 agent 指令檔裡，不要放進這裡。vkit 只放工程紀律。
+- 個人偏好（回覆語言、慣用工具）放在你自己的 agent 指令檔裡，不要放進這裡。vkit 放工程紀律，以及透過 `unslop` skill 規範的寫作紀律。
 - 任務學到東西後執行 `/reflect`。它會把每條教訓分配到 vkit、你自己的指令檔或專案本身，而且優先寫成檢查，其次才是文字。要在做那個任務的 session 裡執行。用 plugin 安裝時，vkit 的修改會寫進你的 clone：可以在指令檔加一行像 `vkit clone: ~/src/vkit` 指定位置，沒寫的話 reflect 會問你；push 並更新 plugin 後才會生效。
 
 ## 貢獻
