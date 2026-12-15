@@ -38,6 +38,12 @@ Never pass credentials or secrets in a brief. Tell the user which seats ran, on 
 - Unproven findings: judge each on its merits. Either demonstrate it yourself, or list it as unproven with your assessment. Never drop one silently.
 - Fixing proven findings is the calling playbook's job. Each fix gets its own check.
 
+## 4. Later rounds
+
+- Re-review only the diff since the last reviewed commit.
+- When a round's proven findings share a mechanism with the previous round's (the same lock, state fold, or ordering), stop patching. Brief one structural change that removes the whole class, and say so in the next brief.
+- Cap rounds by risk: about 2 for internal tooling, about 5 for money, persisted data, authentication, or security. At the cap, stop and list what remains in plain words for the user to decide: merge, fix again, or defer.
+
 ## Reply
 
 Proven findings first, each with its demonstration output. Then unproven ones with your assessment. Then the panel: which reviewers ran, on which vendors or models.
