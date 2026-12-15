@@ -142,13 +142,14 @@ Open `playbooks/<name>.md`.
 | `perf-issue` | Too slow or too costly: a measured target, a baseline, one change per measurement. |
 | `hillclimb` | One metric improved over many attempts (build time, size, flake rate, an eval score): a frozen measurement, keep or revert each change. |
 | `runtime-forensics` | A live process misbehaves (leak, busy CPU, stuck threads), or a dump, profile, or trace from one needs reading: capture or load, reduce, diagnose. No fix. |
+| `figure-it-out` | Large or unattended work no other playbook fits: frame a falsifiable done, design the phases, run each as an experiment, keep a decision log. |
 | `opening-a-change` | Commits and the pull or merge request. Every other playbook ends here. |
 | `babysit` | Take an open pull or merge request to merge-ready: conflicts, review threads, CI. Never merges. |
 | `pause-safely` | An explicit request to pause or hand off: a `wip` commit and a resume note. |
 | `session-pickup` | Continue work another session started, from its resume note, branch, or trail. |
 | `worktree-cleanup` | Remove finished worktrees without losing uncommitted or unpushed work. |
 
-No playbook fits → write a short playbook for this task in your reply first (steps, the check each step ends with, what done means), then follow it.
+No playbook fits → for large, multi-part, or unattended work, run `figure-it-out`. For anything smaller, write a short playbook in your reply first (steps, the check each step ends with, what done means), then follow it.
 
 ## Reply
 
