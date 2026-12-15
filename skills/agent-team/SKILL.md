@@ -41,7 +41,7 @@ Give each member its own worktree and branch off the same base: `git worktree ad
 
 Write each brief to a file in a scratch directory outside the repository. First line: `Read <vic-mode>/worker.md before anything else.`, with the absolute path of vic-mode's real folder. Then the goal of the whole task in one or two sentences, this member's part or role, its worktree path, the check that proves the part done, and what to report.
 
-Open one pane per member, start the member's agent CLI in its worktree, and hand it the brief. Name each member after its part so the user can follow along.
+Open one pane per member, start the member's agent CLI in its worktree, and hand it the brief. Name each member after its part so the user can follow along. After handing a brief, confirm the member started on it (its state or title changes). Some CLIs drop input sent right after a reset command: resend once, then check again.
 
 ## 5. Watch
 
