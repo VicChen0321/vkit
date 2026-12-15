@@ -93,6 +93,7 @@ vic-mode 會重述目標和能達成目標的最小改動，然後挑一個 play
 | [`reflect`](./skills/reflect/SKILL.md) | 任務結束後，提出值得記下的教訓，只套用你核准的部分。 |
 | [`correct`](./skills/correct/SKILL.md) | 讓 agent 在 repo 裡反覆犯的錯不可能再發生：依序用架構、型別、檢查、測試，最後才寫成文字規則。 |
 | [`unslop`](./skills/unslop/SKILL.md) | 刪掉文字裡的 AI 腔，中英文都適用。vic-mode 會套用在回覆、commit、PR 內容和文件上。 |
+| [`typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) | 讓編譯器擋下 bug 的 TypeScript 規則，附範例。agent 處理 .ts、.tsx 檔時會自動載入。 |
 | [`setup-vkit`](./skills/setup-vkit/SKILL.md) | 安裝 vkit，或連結新 pull 下來的 skill。 |
 
 ### Playbook

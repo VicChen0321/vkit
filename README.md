@@ -91,6 +91,7 @@ vic-mode restates the goal and the smallest change that meets it, picks a playbo
 | [`reflect`](./skills/reflect/SKILL.md) | After a task, propose lessons to encode, and apply only the ones you approve. |
 | [`correct`](./skills/correct/SKILL.md) | Make the mistakes agents keep repeating in a repository impossible: architecture, types, a check, a test, and written rules last. |
 | [`unslop`](./skills/unslop/SKILL.md) | Cut machine-written tells from any prose, in English and Chinese. vic-mode applies it to replies, commits, request bodies, and documents. |
+| [`typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) | TypeScript rules that make the compiler reject bugs, with examples. The agent loads it on its own for .ts and .tsx files. |
 | [`setup-vkit`](./skills/setup-vkit/SKILL.md) | Install vkit, or link newly pulled skills. |
 
 ### Playbooks
