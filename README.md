@@ -105,6 +105,7 @@ vic-mode restates the goal and the smallest change that meets it, picks a playbo
 | [hillclimb](./skills/vic-mode/playbooks/hillclimb.md) | Improve one metric over many attempts: a frozen measurement, keep or revert each change, a decision log. |
 | [runtime-forensics](./skills/vic-mode/playbooks/runtime-forensics.md) | A live process misbehaves, or an existing dump or trace needs reading: capture or load it, reduce it, diagnose. No fix. |
 | [figure-it-out](./skills/vic-mode/playbooks/figure-it-out.md) | Large or unattended work no other playbook fits: design the phases first, run each as an experiment, keep a decision log. |
+| [multi-phase-plan](./skills/vic-mode/playbooks/multi-phase-plan.md) | A plan only: several requests in landing order, each with its dependencies and concrete checks. |
 | [opening-a-change](./skills/vic-mode/playbooks/opening-a-change.md) | Commits and the pull or merge request. Every playbook ends here. |
 | [babysit](./skills/vic-mode/playbooks/babysit.md) | Take an open pull or merge request to merge-ready on GitHub or GitLab. Never merges. |
 | [pause-safely](./skills/vic-mode/playbooks/pause-safely.md) | Stop on request: a `wip` commit and a resume note another session can pick up. |

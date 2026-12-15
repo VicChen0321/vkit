@@ -143,6 +143,7 @@ Open `playbooks/<name>.md`.
 | `hillclimb` | One metric improved over many attempts (build time, size, flake rate, an eval score): a frozen measurement, keep or revert each change. |
 | `runtime-forensics` | A live process misbehaves (leak, busy CPU, stuck threads), or a dump, profile, or trace from one needs reading: capture or load, reduce, diagnose. No fix. |
 | `figure-it-out` | Large or unattended work no other playbook fits: frame a falsifiable done, design the phases, run each as an experiment, keep a decision log. |
+| `multi-phase-plan` | The user wants a plan, not code: several requests in landing order, each with its dependencies and concrete checks. No implementation. |
 | `opening-a-change` | Commits and the pull or merge request. Every other playbook ends here. |
 | `babysit` | Take an open pull or merge request to merge-ready: conflicts, review threads, CI. Never merges. |
 | `pause-safely` | An explicit request to pause or hand off: a `wip` commit and a resume note. |
