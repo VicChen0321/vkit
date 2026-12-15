@@ -2,7 +2,7 @@
 
 A change to structure that must keep behavior identical. A refactoring that reveals a bug or a missing feature splits it out: ship the structural change first, then route the rest to `bug-fix` or `feature`.
 
-1. State the target shape in one or two sentences, and why it is better (fewer layers, one owner for a rule, a type that removes a class of bugs). The new shape must remove branches or illegal states, not add indirection (**model-the-domain**). When the code is plain and local, leave it alone.
+1. State the target shape in one or two sentences, and why it is better (fewer layers, one owner for a rule, a type that removes a class of bugs). The new shape must remove branches or illegal states, not add indirection (**model-the-domain**). When the code is plain and local, leave it alone. When the target shape is not obvious, run the **architect** skill (`../../architect/SKILL.md`) to choose it; its trace of what the code touches also feeds the blast radius step.
 2. Pin current behavior before changing anything. Find the tests that cover it and run them. Where coverage is thin, add characterization tests that assert what users of the code observe today, bugs included (**test-behavior-not-implementation**). A passing type check or lint is not a pin.
 3. Delete before you restructure: dead code, unused options, one-caller wrappers (**smallest-change**, **minimize-reader-load**).
 4. When the change is mechanical and repeats across many sites, write a script or codemod and run it instead of editing by hand (**build-the-lever**). Commit the script output, and keep the script where a reviewer can rerun it.

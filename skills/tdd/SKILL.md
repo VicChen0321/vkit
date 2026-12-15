@@ -16,7 +16,7 @@ From the acceptance check, list the behaviors the code must have, one line each,
 
 ## 2. Run the cycle once per behavior
 
-1. **Red.** Pick the next behavior. Write one test through the public interface, using the code the way a caller would (**test-behavior-not-implementation**). If the interface reads badly in the test, change the interface now; this is the cheapest moment.
+1. **Red.** Pick the next behavior. Write one test through the public interface, using the code the way a caller would (**test-behavior-not-implementation**). If the interface reads badly in the test, change the interface now; this is the cheapest moment. When the **architect** skill already froze the shape as a contract, the change goes through whoever owns the contract: change it yourself if you own it, otherwise stop and report.
 2. **See it fail for the right reason.** Run it. The failure must name the missing behavior: a wrong value, a missing result, a refused call. A typo, a missing import, or a broken environment is not red; fix it and run again. In a compiled language, a missing symbol is an acceptable first red only when the next run, with a stub in place, fails on the assertion.
 3. **Green.** Write the least code that passes this test and keeps the others passing. A hard-coded answer is fine; the next test on the list will force the general version (**smallest-change**).
 4. **Refactor.** With every test green, remove duplication and name things well (**minimize-reader-load**). Rerun the tests after each step. Never refactor while a test is red.
