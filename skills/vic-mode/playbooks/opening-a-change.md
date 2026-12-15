@@ -19,15 +19,15 @@ Write both through the **unslop** skill (`../../unslop/SKILL.md`).
 - Title: `type(scope): subject`. Types: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `build`, `ci`, `chore`. Name the real symbol or module when one carries the change. If the repository already uses another convention, follow it instead.
 - Body only when the title cannot carry the why.
 - Run the repository's own format, lint, and test commands before each commit. When the repository runs security scanners (static analysis, dependency audit, secret scan), run them too and treat new findings as failures.
-- Before each commit, check the staged diff for secrets: keys, tokens, passwords, connection strings, private keys, and personal data in fixtures. Use a secret scanner when one is installed; otherwise search the diff (`git diff --cached`) for those patterns. A hit stops the commit. A secret that was ever pushed is burned: tell the user to rotate it, since deleting it from history does not unpublish it.
+- Before each commit, check the staged diff for secrets: keys, tokens, passwords, connection strings, private keys, and personal data in fixtures. Use a secret scanner when one is installed; otherwise search the diff (`git diff --cached`) for those patterns. A hit stops the commit. A secret that was ever pushed is burned. Tell the user to rotate it, since deleting it from history does not unpublish it.
 
 ## The request
 
 Find the forge from the host of the `origin` remote (`git remote get-url origin`):
 
-- `github.com` → GitHub, `gh pr create`.
-- Any other host → whichever CLI is logged in to it: `glab auth status --hostname <host>` for GitLab, `gh auth status --hostname <host>` for GitHub Enterprise.
-- No remote, no CLI installed, or no CLI logged in to the host → stop after committing, report the branch, and name the CLI to install or log in with.
+- `github.com`: GitHub, with `gh pr create`.
+- Any other host: whichever CLI is logged in to it: `glab auth status --hostname <host>` for GitLab, `gh auth status --hostname <host>` for GitHub Enterprise.
+- No remote, no CLI installed, or no CLI logged in to the host: stop after committing, report the branch, and name the CLI to install or log in with.
 
 Before pushing, follow vic-mode's Autonomy section. By default, show the branch, the commit list, and the drafted title and body, and ask once.
 - Open it ready for review, not as a draft, unless the user asked for a draft.
