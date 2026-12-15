@@ -88,6 +88,7 @@ vic-mode 會重述目標和能達成目標的最小改動，然後挑一個 play
 | [`agent-team`](./skills/agent-team/SKILL.md) | 在 herdr pane 裡協作的多個 agent session，各自使用獨立的 worktree，由你正在對話的 agent 協調。需明確開啟，而且只用你允許的 CLI。 |
 | [`architect`](./skills/architect/SKILL.md) | 先設計再寫程式：追出改動會碰到的系統，畫兩種形狀，把選定的形狀凍結成合約，實作期間由自己掌管。 |
 | [`tdd`](./skills/tdd/SKILL.md) | 在任何任務裡用測試驅動開發：從 caller 的角度先寫會失敗的測試，寫出剛好讓它通過的程式，再在全綠的狀態下整理。 |
+| [`benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | 相信效能數字之前先檢驗：瓶頸在哪、兩邊有沒有調好、是否超過物理上限、有沒有錯誤、能否重現、端到端是否有意義、工作是否真的執行。 |
 | [`reflect`](./skills/reflect/SKILL.md) | 任務結束後，提出值得記下的教訓，只套用你核准的部分。 |
 | [`setup-vkit`](./skills/setup-vkit/SKILL.md) | 安裝 vkit，或連結新 pull 下來的 skill。 |
 

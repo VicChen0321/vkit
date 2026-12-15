@@ -86,6 +86,7 @@ vic-mode restates the goal and the smallest change that meets it, picks a playbo
 | [`agent-team`](./skills/agent-team/SKILL.md) | Peer agent sessions in herdr panes, each in its own worktree, coordinated by the agent you talk to. Opt-in, limited to the CLIs you allow. |
 | [`architect`](./skills/architect/SKILL.md) | Design before code: trace what the change touches, sketch two shapes, freeze the chosen one as a contract, and own it while the code is built. |
 | [`tdd`](./skills/tdd/SKILL.md) | Test-driven development inside any task: a failing test from the caller's side, the least code that passes, a cleanup under green. |
+| [`benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | Vet a performance number before trusting it: the limiter, tuning, physical limits, errors, repeatability, end-to-end relevance, and whether the work happened. |
 | [`reflect`](./skills/reflect/SKILL.md) | After a task: propose lessons to encode, and apply only the ones you approve. |
 | [`setup-vkit`](./skills/setup-vkit/SKILL.md) | Install vkit, or link newly pulled skills. |
 

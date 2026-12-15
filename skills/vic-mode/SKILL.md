@@ -22,7 +22,7 @@ Every path below is relative to the folder that holds this file. Resolve that fo
 - A question you could settle by running something → run it (see `playbooks/prototype.md`) instead of asking.
 - Done means proven on the real artifact (**prove-it-works**). "It compiles" and "tests I did not run" are not evidence.
 - Every claim in the reply carries its evidence or a label: measured, inferred, or guess.
-- A measured number → **explain-the-number** before reporting it.
+- A measured number → **explain-the-number** before reporting it. A performance number (latency, throughput, memory, cost) also goes through the **benchmark-checklist** skill (`../benchmark-checklist/SKILL.md`).
 - Every change ends with `playbooks/opening-a-change.md`, which owns commits, pull or merge requests, and their language.
 - Every wait (loop, poll, or watch) has a deadline and exits on both the success and the failure end state. Check for leftover waits before you stop.
 - A lesson worth keeping → suggest `/reflect` at the end. Never edit vkit itself mid-task.
