@@ -18,7 +18,7 @@ Read the record, not your memory of it:
 
 - Recent commits and reverts (`git log`, `git log --grep=revert -i`), and fixes that follow a change within days.
 - Review comments on merged pull or merge requests, when the forge CLI is logged in.
-- The agent instruction files (`AGENTS.md`, `CLAUDE.md`, or equivalent): every rule there is a mistake someone saw.
+- The agent instruction files (`AGENTS.md`, `CLAUDE.md`, or equivalent). Every rule there is a mistake someone saw.
 - Code comments that explain a workaround or warn "do not".
 - The issue tracker or chat, when available, for incidents caused by a change.
 
@@ -36,11 +36,11 @@ Try the levels in order, and stop at the first that makes the mistake impossible
 
 ## 3. Fix and prove
 
-Fix the most frequent classes now, one commit each (**sequence-verifiable-units**). Prove each new check fails on a real past mistake: check out or reapply the offending change and show the error. A check never seen failing proves nothing. Make the same command run locally and in CI. An exception goes on the offending line with a reason and an expiry date, and the user approves it.
+Fix the most frequent classes now, one commit each (**sequence-verifiable-units**). Prove each new check fails on a real past mistake by checking out or reapplying the offending change and showing the error. A check never seen failing proves nothing. Make the same command run locally and in CI. An exception goes on the offending line with a reason and an expiry date, and the user approves it.
 
 ## 4. Keep the rule table
 
-In the project's agent instruction file, keep a table pairing each rule with what enforces it, or "nothing: judgment call". When the user corrects an agent for a mistake whose rule is already in the table with nothing enforcing it, that is a repeat: fix it at the highest level that works, in the same change. Remove a rule once its mistake can no longer happen.
+In the project's agent instruction file, keep a table pairing each rule with what enforces it, or "nothing: judgment call". When the user corrects an agent for a mistake whose rule is already in the table with nothing enforcing it, that is a repeat. Fix it at the highest level that works, in the same change. Remove a rule once its mistake can no longer happen.
 
 ## Reply
 

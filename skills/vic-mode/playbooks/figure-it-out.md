@@ -1,6 +1,6 @@
 # Figure it out
 
-Work no other playbook fits: a large migration, a change spanning many parts, or a run the user reviews after stepping away. Design the playbook first; that design is the first deliverable, before any code. Small work no playbook fits does not need this: write a few steps with the check each ends in, and follow them.
+Work no other playbook fits: a large migration, a change spanning many parts, or a run the user reviews after stepping away. Design the playbook first; that design is the first deliverable, before any code. Small work no playbook fits does not need this. Write a few steps with the check each ends in, and follow them.
 
 ## 1. Frame
 
@@ -14,7 +14,7 @@ Show the user the framing and its tradeoffs before a run that will take hours. K
 
 ## 2. Design the workflow
 
-- Split the work into units that each land and check on their own, riskiest unknown first. Scaffolding and verification come before features (**foundational-thinking**, **sequence-verifiable-units**).
+- Split the work into units that each land and check on their own, riskiest unknown first. Types, interfaces, storage, and verification come before features (**foundational-thinking**, **sequence-verifiable-units**).
 - Build the verification before the work, and record its baseline from the state before any change, so every check reads "old value, new value".
 - A design decision that is hard to reverse goes through the **architect** skill (`../../architect/SKILL.md`). Mechanical work whose shape is already concrete does not.
 - Decide what fans out. Split only along seams that produce separate checkable results, each in its own worktree or branch (**separate-before-serializing-shared-state**), as vic-mode's Delegation section says.

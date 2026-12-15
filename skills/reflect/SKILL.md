@@ -39,12 +39,12 @@ Ask the user which to apply. This is the one step that always waits for the user
 ## 4. Apply the approved ones
 
 - vkit changes go to a git clone of vkit, never to an installed copy. Resolve this skill's folder through its symlink (`realpath`) and go up to the folder that holds `skills/`:
-  - A path that contains `/plugins/cache/` or `/.gemini/config/plugins/` is a plugin install: edits there are lost on the next update. Use the clone named by a line such as `vkit clone: ~/src/vkit` in the user's instruction files, or ask the user for its path. Without a clone, offer to clone the `repository` URL from the installed `plugin.json`.
+  - A path that contains `/plugins/cache/` or `/.gemini/config/plugins/` is a plugin install. Edits there are lost on the next update. Use the clone named by a line such as `vkit clone: ~/src/vkit` in the user's instruction files, or ask the user for its path. Without a clone, offer to clone the `repository` URL from the installed `plugin.json`.
   - Any other path is the clone itself.
 
   Work on a new branch in the clone, never on the default branch, and leave the user's current project untouched. Edit, run `scripts/check.sh`, and commit each lesson separately in English with a `type(scope): subject` title. Do not push unless the user asks. For a plugin install, the change reaches sessions only after it is pushed, merged, and the plugin is updated; say so.
 - Changes to the user's config or another repository: show the exact edit and apply it only to the files the user approved.
-- Never edit vkit in the middle of another task. Reflect runs after the task, in the session where the lessons happened: it reads that session's conversation, which another session cannot see.
+- Never edit vkit in the middle of another task. Reflect runs after the task, in the session where the lessons happened, because it reads that session's conversation, which another session cannot see.
 
 ## Reply
 

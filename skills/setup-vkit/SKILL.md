@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # Set up vkit
 
-First-time setup works before vkit is installed: the user asks an agent to read this file and follow it. Later runs come from `/setup-vkit` and only add what is new.
+First-time setup works before vkit is installed. The user asks an agent to read this file and follow it. Later runs come from `/setup-vkit` and only add what is new.
 
-Find the vkit repository first: resolve this file's folder through any symlink (`realpath`), then go up two levels to the folder that holds `skills/` and `scripts/`. Call it `<vkit>`.
+Find the vkit repository first. Resolve this file's folder through any symlink (`realpath`), then go up two levels to the folder that holds `skills/` and `scripts/`. Call it `<vkit>`.
 
 vkit writes no settings file. Preferences such as autonomy and commit language come from the user's own instruction files and what they say in a session, so this skill never asks for them.
 
@@ -24,7 +24,7 @@ Do not install anything or log in for the user. Name each missing tool, what it 
 
 ## 2. Link the skills
 
-Skip this step when vkit is installed as a plugin, which shows in `<vkit>`'s path: it contains `/plugins/cache/` (Claude Code, Codex) or `/.gemini/config/plugins/` (Antigravity). A plugin cache can hold `scripts/` and even `.git`, so judge by the path, not by those. Linking a clone as well would list every skill twice. Say which install you found.
+Skip this step when vkit is installed as a plugin. A plugin install shows in `<vkit>`'s path, which contains `/plugins/cache/` (Claude Code, Codex) or `/.gemini/config/plugins/` (Antigravity). A plugin cache can hold `scripts/` and even `.git`, so judge by the path, not by those. Linking a clone as well would list every skill twice. Say which install you found.
 
 Otherwise, run `<vkit>/scripts/install.sh install`. It links each skill into `${VKIT_SKILLS_DIR:-~/.agents/skills}` and mirrors it into the harness folders in `VKIT_MIRROR_DIRS` that exist (default `~/.claude/skills` and `~/.gemini/config/skills`).
 
@@ -35,7 +35,7 @@ If the user's harnesses read skills from other folders, rerun with `VKIT_MIRROR_
 ## 3. Verify
 
 - Clone install: list the vkit skills linked in each harness folder, confirm each link resolves to a folder with a `SKILL.md`, then run `<vkit>/scripts/check.sh` and show the result.
-- Plugin install: list the plugin's skills with the harness (for example `claude plugin details vkit@vkit`), and confirm no harness skills folder also links vkit skills. Skip `check.sh`: it checks a git clone, and a plugin cache is not one.
+- Plugin install: list the plugin's skills with the harness (for example `claude plugin details vkit@vkit`), and confirm no harness skills folder also links vkit skills. Skip `check.sh`, because it checks a git clone, and a plugin cache is not one.
 
 ## Reply
 

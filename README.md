@@ -11,8 +11,8 @@ vkit is harness-neutral. The same skills run in Claude Code, Codex, and Antigrav
 vkit borrows its architecture from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by poteto (MIT): one mode skill as the entry point, playbooks as copyable step lists, principles as short named rules, and a shared rule file for every subagent. The content is rewritten from scratch, with three differences:
 
 - **Harness-neutral.** pstack targets Cursor first. vkit is plain `SKILL.md` folders linked into each harness.
-- **No settings file.** vkit infers what it can from the repository (which forge, which CLI is logged in, what language recent commits use) and takes preferences from the instruction files your harness already loads, such as `AGENTS.md` or `CLAUDE.md`.
-- **Agent teams, opt-in.** pstack mixes vendors inside one IDE. vkit coordinates separate agent CLIs as a team in [herdr](https://herdr.dev) panes, using only the CLIs you allow on that machine: several vendors (for example Claude Code, Codex, and Antigravity) where that is fine, or a single one where code must stay with one vendor.
+- **No settings file.** vkit infers what it can from the repository: which forge, which CLI is logged in, what language recent commits use. It takes preferences from the instruction files your harness already loads, such as `AGENTS.md` or `CLAUDE.md`.
+- **Agent teams, opt-in.** pstack mixes vendors inside one IDE. vkit coordinates separate agent CLIs as a team in [herdr](https://herdr.dev) panes, using only the CLIs you allow on that machine. That can be several vendors, such as Claude Code, Codex, and Antigravity, where that is fine, or a single one where code must stay with one vendor.
 
 ## Install
 
@@ -88,9 +88,10 @@ vic-mode restates the goal and the smallest change that meets it, picks a playbo
 | [`tdd`](./skills/tdd/SKILL.md) | Test-driven development inside any task: a failing test from the caller's side, the least code that passes, a cleanup under green. |
 | [`benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | Vet a performance number before trusting it: the limiter, tuning, physical limits, errors, repeatability, end-to-end relevance, and whether the work happened. |
 | [`create-verification-skill`](./skills/create-verification-skill/SKILL.md) | Generate a project-local skill that launches and drives the real app like a user and captures evidence, then prove it by running it once. |
-| [`reflect`](./skills/reflect/SKILL.md) | After a task: propose lessons to encode, and apply only the ones you approve. |
+| [`reflect`](./skills/reflect/SKILL.md) | After a task, propose lessons to encode, and apply only the ones you approve. |
 | [`correct`](./skills/correct/SKILL.md) | Make the mistakes agents keep repeating in a repository impossible: architecture, types, a check, a test, and written rules last. |
 | [`unslop`](./skills/unslop/SKILL.md) | Cut machine-written tells from any prose, in English and Chinese. vic-mode applies it to replies, commits, request bodies, and documents. |
+| [`typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) | TypeScript rules that make the compiler reject bugs, with examples. The agent loads it on its own for .ts and .tsx files. |
 | [`setup-vkit`](./skills/setup-vkit/SKILL.md) | Install vkit, or link newly pulled skills. |
 
 ### Playbooks
@@ -130,19 +131,19 @@ vkit has no settings file. It works things out in this order:
 
 | Decision | How |
 |---|---|
-| Autonomy | What you say in the session, then your instruction files (`AGENTS.md`, `CLAUDE.md`, or equivalent). Default: local reversible work proceeds; anything that leaves the machine (push, pull or merge request, comments) is asked once. Force-push, deploys, and deleting data always stop. |
+| Autonomy | What you say in the session, then your instruction files (`AGENTS.md`, `CLAUDE.md`, or equivalent). Default: local reversible work proceeds. vic-mode asks once before anything that leaves the machine, such as a push, a pull or merge request, or a comment. Force-push, deploys, and deleting data always stop. |
 | Forge | `github.com` uses `gh`. Any other host uses whichever of `glab` or `gh` is logged in to it. |
 | Commit language | Your instructions, then the language of the repository's recent commits, then your reply language. |
 | Delegation | Subagents for short, contained pieces. An agent team, when allowed (see below), for long parallel work you may want to watch or steer. |
 | Models | Subagents doing code or judgment use the session's model, at `high` effort for implementation and `xhigh` for review and hard debugging; mechanical work may use a cheaper tier. Never a costlier one unless you ask. In a team, the choice is which agent takes which role. |
-| Review panel | When you ask, and automatically for concurrency, data migrations, auth or money, cross-module APIs, and trust boundaries (new entry points, authorization, secrets or personal data), which also get a security reviewer that attacks the change as an outsider. Reviewers spread across the vendors you allow, or across models when you allow one vendor. |
-| Integrations | Log search, metrics, a knowledge base, an issue tracker, or chat are used when a skill, MCP server, or CLI for them is available in the session. |
+| Review panel | When you ask, and automatically for concurrency, data migrations, auth or money, cross-module APIs, and trust boundaries. A change at a trust boundary, meaning a new entry point, authorization, or secrets or personal data, also gets a security reviewer that attacks the change as an outsider. Reviewers spread across the vendors you allow, or across models when you allow one vendor. |
+| Integrations | vic-mode uses log search, metrics, a knowledge base, an issue tracker, or chat when a skill, MCP server, or CLI for them is available in the session. |
 
 To make one repository different, write the rule in that repository's `AGENTS.md` (for example "push and open pull requests without asking", or "write commit messages in English").
 
 ### Allowing an agent team
 
-An installed CLI is not permission: the same machine may hold code that must not reach another vendor. List the CLIs a team may use in each machine's user-level instructions, for example in `~/.agents/AGENTS.md`:
+An installed CLI is not permission, because the same machine may hold code that must not reach another vendor. List the CLIs a team may use in each machine's user-level instructions, for example in `~/.agents/AGENTS.md`:
 
 ```text
 # A machine where several vendors are fine
@@ -162,20 +163,20 @@ On a plan with a tight usage limit, add this line to the same instruction file, 
 vkit usage: lean
 ```
 
-vic-mode still delegates, so the main context stays small, but picks the model per task: `haiku` for searches and checks, `sonnet` for implementation, `opus` at `high` for review and stubborn bugs. A review panel shrinks to one reviewer.
+vic-mode still delegates, so the main context stays small. It picks the model per task: `haiku` for searches and checks, `sonnet` for implementation, `opus` at `high` for review and stubborn bugs. A review panel shrinks to one reviewer.
 
 ## Make it yours
 
 - Fork it and rename `vic-mode` to your own mode.
 - Keep personal preferences (reply language, tools) in your own agent instructions, not here. vkit holds engineering discipline, and writing discipline through the `unslop` skill.
-- Run `/reflect` after a task that taught you something. It routes each lesson to vkit, your own instructions, or the project, and prefers a check over more prose. Run it in the session where the task happened. With a plugin install, vkit edits go to your clone, named by a line such as `vkit clone: ~/src/vkit` in your instructions, or reflect asks for it; push and update the plugin to pick them up.
+- Run `/reflect` after a task that taught you something. It routes each lesson to vkit, your own instructions, or the project, and prefers a check over more prose. Run it in the session where the task happened. With a plugin install, reflect writes vkit edits to your clone. Name the clone with a line such as `vkit clone: ~/src/vkit` in your instructions, or reflect asks for it. Push the edits and update the plugin to pick them up.
 
 ## Contributing
 
 - Write skills in English, harness-neutral, and reference other files by relative path.
 - Commit messages in English: `type(scope): subject`.
 - Run `scripts/check.sh` before each commit. It validates frontmatter, the Codex policy files, the principle and playbook indexes, and relative links.
-- To keep private strings out of a public fork, list them one per line in `.git/info/vkit-denylist` inside your clone. That file is never committed, and the check fails when any of its strings appears in a file that could be published.
+- To keep private strings out of a public fork, list them one per line in `.git/info/vkit-denylist` inside your clone. That file is never committed. The check fails when any of its strings appears in a file that could be published.
 
 ## License
 

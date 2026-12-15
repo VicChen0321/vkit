@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Interrogate
 
-One model's blind spots are often shared by its own reviewers. A panel spread across vendors catches more, when the user allows other vendors to see the code. A finding counts only when a run proves it.
+A model's own reviewers often share its blind spots. A panel spread across vendors catches more, when the user allows other vendors to see the code. A finding counts only when a run proves it.
 
 ## 1. Prepare the brief
 
@@ -27,7 +27,7 @@ One model's blind spots are often shared by its own reviewers. A panel spread ac
 Aim for three reviewers. Under vic-mode's lean usage, or when the user asks for fewer, seat one reviewer on the review row of vic-mode's lean usage table. When that single seat reviews a trust boundary change, it gets the security brief as well.
 
 - **Agent team allowed** (the gate in `../agent-team/SKILL.md`, step 0): run reviewers as team members through the **agent-team** skill, with this brief and their own worktrees. Prefer allowed agents from a vendor other than yours. When only your own vendor is allowed, vary the model across seats if the CLI accepts a model option, never choosing a costlier one than yours unless the user asks. Fill remaining seats with subagents.
-- **Otherwise**: seat same-harness subagents only. Never start another vendor's CLI because it happens to be installed: the code may not be allowed to leave this vendor. If the harness lets a subagent use a different model, vary it across seats.
+- **Otherwise**: seat same-harness subagents only. Never start another vendor's CLI because it happens to be installed. The code may not be allowed to leave this vendor. If the harness lets a subagent use a different model, vary it across seats.
 
 Never pass credentials or secrets in a brief. Tell the user which seats ran, on which vendors or models.
 

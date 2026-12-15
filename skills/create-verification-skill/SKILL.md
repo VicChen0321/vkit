@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Create a verification skill
 
-**prove-it-works** asks for proof on the real artifact. In most repositories that proof costs the same setup every time: start the app, get it into a usable state, drive it, capture what happened. This skill builds that once, as a project-local skill the next agent can follow cold, mid-task, without ever having seen the app (**build-the-lever**).
+**prove-it-works** asks for proof on the real artifact. In most repositories that proof costs the same setup every time: start the app, get it into a usable state, drive it, capture what happened. This skill builds that once, as a project-local skill the next agent can follow mid-task without ever having seen the app (**build-the-lever**).
 
 It writes files into the project you run it in, never into vkit.
 
@@ -28,12 +28,12 @@ Use the folder the repository already keeps project skills in. When it has none,
 
 ## 3. Write the skill
 
-`verify-<app>/SKILL.md` with frontmatter (`name: verify-<app>`, and a `description` naming the app, its surface, and when to use it; without frontmatter the skill never registers) and these sections, each filled from what step 1 found. No placeholders.
+Write `verify-<app>/SKILL.md` with frontmatter and these sections, each filled from what step 1 found. The frontmatter holds `name: verify-<app>` and a `description` naming the app, its surface, and when to use it. Without frontmatter the skill never registers. Leave no placeholders.
 
-- **Launch**: the exact command, and how to tell the app is usable, not only that a process answers: a database that accepts connections can still be running its init scripts. It must reach a usable state from an empty data directory, migrations and seed data included. For a short-lived CLI, launch means building once, then running each drive in its own isolated session.
+- **Launch**: the exact command, and how to tell the app is usable, not only that a process answers. A database that accepts connections can still be running its init scripts. It must reach a usable state from an empty data directory, migrations and seed data included. For a short-lived CLI, launch means building once, then running each drive in its own isolated session.
 - **Doctor**: one read-only check that answers "is this instance worth driving": the process is up, the build is the expected one, the port belongs to this instance, the credentials work. Run it first whenever something looks off.
 - **Drive**: the recipe with real routes, commands, and selectors from this repository, not examples. Prefer stable handles (route paths, accessibility labels, data attributes, prompt strings) over coordinates and tab order.
-- **Evidence**: what to capture and where it goes, and the proof standard: drive the real user path, not internal setters or test-only endpoints; capture the action and the resulting state, not only the final screen; verify side effects (rows, files, messages) alongside what is visible; mock only where production already isolates an external system. When the safe path is a dry run or test mode, observe what it actually skips instead of trusting its name.
+- **Evidence**: what to capture and where it goes, and the proof standard: drive the real user path, not internal setters or test-only endpoints; capture the action and the resulting state, not only the final screen; verify side effects (rows, files, messages) alongside what is visible; mock only where production already isolates an external system. When the safe path is a dry run or test mode, observe what it skips instead of trusting its name.
 - **Cleanup**: how to stop what the run started. Stop processes by the ID you started, never by name. Cleanup removes instances and scratch state, never the evidence.
 - **Helpers**: any script the skill ships is executable, and the skill shows how to call it.
 

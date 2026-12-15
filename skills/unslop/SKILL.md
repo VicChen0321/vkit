@@ -10,7 +10,7 @@ Edit text so it reads as written by an engineer who knows the subject: specific,
 
 Rule numbers are stable ids that other files cite. A rule that is removed leaves its number unused.
 
-Apply it to the final text, not to quoted material: code, logs, command output, error messages, and other people's words stay as they are.
+Apply it to the final text, not to quoted material. Code, logs, command output, error messages, and other people's words stay as they are.
 
 ## Content
 
@@ -36,7 +36,7 @@ Apply it to the final text, not to quoted material: code, logs, command output, 
 ## Punctuation and formatting
 
 16. **No dashes as connectors.** No em dash, en dash, or hyphen standing in for one, and no parentheses in their place. Use a period or a comma.
-17. **A colon introduces a list, an example, or a label in a list item.** It never joins two clauses mid-sentence.
+17. **A colon introduces a list or an example, or ends a label** (a bold lead-in such as "**Reply:**", or the term of a list item). It never joins two clauses mid-sentence.
 18. **Bold sparingly.** Not every product name or acronym. No bold label followed by a line that restates it.
 19. **Sentence case headings.** No decorative emoji. Straight quotes in English text.
 

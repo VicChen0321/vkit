@@ -11,7 +11,7 @@ Get the data structures right first, and the code that uses them becomes obvious
 **Apply when:** before writing logic; choosing types, records, tables, or collections; deciding what to build first.
 
 - Name the data shape before the algorithm: what fields exist, which are optional, which combinations are legal.
-- Build the scaffold (types, interfaces, storage) before the feature logic that fills it.
+- Build the types, interfaces, and storage before the feature logic that uses them.
 - Ask what concurrent actors share, and whether they need to.
 - If the logic keeps fighting the shape, change the shape.
 
