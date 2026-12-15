@@ -100,7 +100,7 @@ vic-mode 會重述目標和能達成目標的最小改動，然後挑一個 play
 | [prototype](./skills/vic-mode/playbooks/prototype.md) | 用丟棄式的實驗解決設計問題。 |
 | [perf-issue](./skills/vic-mode/playbooks/perf-issue.md) | 太慢或太耗資源：先定可量測的目標和基準線，每次只改一件事再量。 |
 | [hillclimb](./skills/vic-mode/playbooks/hillclimb.md) | 長期改善單一指標：量測方式先固定，每次改動不是保留就是退回，並留下決策紀錄。 |
-| [runtime-forensics](./skills/vic-mode/playbooks/runtime-forensics.md) | 執行中的程式出問題：抓 dump 或 profile、找出元凶、確認成因，不修。 |
+| [runtime-forensics](./skills/vic-mode/playbooks/runtime-forensics.md) | 執行中的程式出問題，或手上已有 dump、trace 要判讀：抓取或載入、找出元凶、確認成因，不修。 |
 | [opening-a-change](./skills/vic-mode/playbooks/opening-a-change.md) | commit 和 PR／MR。所有 playbook 最後都走這裡。 |
 | [babysit](./skills/vic-mode/playbooks/babysit.md) | 把開著的 PR／MR 推到可合併狀態，支援 GitHub 和 GitLab，不會替你合併。 |
 | [pause-safely](./skills/vic-mode/playbooks/pause-safely.md) | 你要求暫停時：留一個 `wip` commit 和交接筆記，讓別的 session 接手。 |

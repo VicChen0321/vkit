@@ -98,7 +98,7 @@ vic-mode restates the goal and the smallest change that meets it, picks a playbo
 | [prototype](./skills/vic-mode/playbooks/prototype.md) | A throwaway experiment that settles a design question. |
 | [perf-issue](./skills/vic-mode/playbooks/perf-issue.md) | Too slow or too costly: a measured target, a baseline, one change per measurement. |
 | [hillclimb](./skills/vic-mode/playbooks/hillclimb.md) | Improve one metric over many attempts: a frozen measurement, keep or revert each change, a decision log. |
-| [runtime-forensics](./skills/vic-mode/playbooks/runtime-forensics.md) | A live process misbehaves: capture a dump or profile, reduce it, diagnose. No fix. |
+| [runtime-forensics](./skills/vic-mode/playbooks/runtime-forensics.md) | A live process misbehaves, or an existing dump or trace needs reading: capture or load it, reduce it, diagnose. No fix. |
 | [opening-a-change](./skills/vic-mode/playbooks/opening-a-change.md) | Commits and the pull or merge request. Every playbook ends here. |
 | [babysit](./skills/vic-mode/playbooks/babysit.md) | Take an open pull or merge request to merge-ready on GitHub or GitLab. Never merges. |
 | [pause-safely](./skills/vic-mode/playbooks/pause-safely.md) | Stop on request: a `wip` commit and a resume note another session can pick up. |

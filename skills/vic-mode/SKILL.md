@@ -139,7 +139,7 @@ Open `playbooks/<name>.md`.
 | `prototype` | A throwaway experiment that settles a design or behavior question. |
 | `perf-issue` | Too slow or too costly: a measured target, a baseline, one change per measurement. |
 | `hillclimb` | One metric improved over many attempts (build time, size, flake rate, an eval score): a frozen measurement, keep or revert each change. |
-| `runtime-forensics` | A live process misbehaves (leak, busy CPU, stuck threads): capture, reduce, diagnose. No fix. |
+| `runtime-forensics` | A live process misbehaves (leak, busy CPU, stuck threads), or a dump, profile, or trace from one needs reading: capture or load, reduce, diagnose. No fix. |
 | `opening-a-change` | Commits and the pull or merge request. Every other playbook ends here. |
 | `babysit` | Take an open pull or merge request to merge-ready: conflicts, review threads, CI. Never merges. |
 | `pause-safely` | An explicit request to pause or hand off: a `wip` commit and a resume note. |
