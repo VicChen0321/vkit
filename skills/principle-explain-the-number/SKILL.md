@@ -15,6 +15,6 @@ Before you trust, report, or act on a measured number, find what limits it and r
 - Repeat the run and report the spread, not one sample.
 - Check the number matters end to end, not only in the micro-benchmark.
 - Compare like with like: same percentile, same window, same traffic mix.
-- For a performance number, run the **benchmark-checklist** skill (`../benchmark-checklist/SKILL.md`): it turns these checks into a procedure.
+- For a performance number, run the **benchmark-checklist** skill (`../benchmark-checklist/SKILL.md`), which turns these checks into a procedure.
 
 **Signs you skipped it:** "3x faster" from one run; a latency drop that is really an error spike returning early; a dashboard read over different time windows.

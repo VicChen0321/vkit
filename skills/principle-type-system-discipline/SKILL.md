@@ -10,9 +10,9 @@ Let the compiler reject bugs before tests have to catch them.
 
 **Apply when:** designing types or signatures in any typed language.
 
-- Make illegal states unrepresentable: model alternatives as a sum type (sealed interfaces, enums with data, tagged unions), not as optional fields that must agree.
-- Give semantic primitives their own type (an order ID is not a user ID, even if both are strings).
-- Parse external data at the boundary into precise types; do not pass raw maps or strings inward.
+- Make illegal states unrepresentable. Model alternatives as a sum type (sealed interfaces, enums with data, tagged unions), not as optional fields that must agree.
+- Give semantic primitives their own type. An order ID is not a user ID, even if both are strings.
+- Parse external data at the boundary into precise types. Do not pass raw maps or strings inward.
 - Handle every variant exhaustively, so adding a variant breaks the build where it must be handled.
 - Derive types from the authoritative schema (API spec, database schema, protobuf) instead of writing them twice.
 - Prefer immutable values. Reach for casts, `any`, raw types, or unchecked suppression only at a boundary, with a reason.

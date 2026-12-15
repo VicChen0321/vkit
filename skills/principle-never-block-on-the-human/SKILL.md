@@ -10,7 +10,7 @@ On reversible work, proceed, show the result, and let the user correct course af
 
 **Apply when:** tempted to ask "should I do X?" about a step that can be undone.
 
-- Reversible and local → do it, then report what you chose and why.
+- When a step is reversible and local, do it, then report what you chose and why.
 - When an outbound action needs confirmation (push, merge request, comments, messages), batch every one of them into one question, asked once, with everything the user needs to answer it. Keep working on local steps while waiting.
 - A question you can settle by running something is not a question for the user. Run it.
 - Always stop before irreversible actions: force-push to shared branches, deploys, deleting data, messages to people outside the task.
