@@ -20,7 +20,7 @@ Every path below is relative to the folder that holds this file. Resolve that fo
 - The user asks for TDD or test-first → run the **tdd** skill (`../tdd/SKILL.md`) inside the task's playbook. It replaces the build steps, not the playbook.
 - A design you will keep that is contested or costly to get wrong (an API, a schema, a data model, a design document) → run the **arena** skill (`../arena/SKILL.md`) when the user asks for it or the architect skill's sketches did not settle it. A question a throwaway run can settle goes to `prototype` instead.
 - A question you could settle by running something → run it (see `playbooks/prototype.md`) instead of asking.
-- Done means proven on the real artifact (**prove-it-works**). "It compiles" and "tests I did not run" are not evidence.
+- Done means proven on the real artifact (**prove-it-works**). "It compiles" and "tests I did not run" are not evidence. When the repository has a `verify-<app>` skill, use it for that proof. When the proof keeps costing the same setup, suggest `/create-verification-skill`.
 - Every claim in the reply carries its evidence or a label: measured, inferred, or guess.
 - A measured number → **explain-the-number** before reporting it. A performance number (latency, throughput, memory, cost) also goes through the **benchmark-checklist** skill (`../benchmark-checklist/SKILL.md`).
 - Every change ends with `playbooks/opening-a-change.md`, which owns commits, pull or merge requests, and their language.

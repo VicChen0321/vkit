@@ -87,6 +87,7 @@ vic-mode restates the goal and the smallest change that meets it, picks a playbo
 | [`architect`](./skills/architect/SKILL.md) | Design before code: trace what the change touches, sketch two shapes, freeze the chosen one as a contract, and own it while the code is built. |
 | [`tdd`](./skills/tdd/SKILL.md) | Test-driven development inside any task: a failing test from the caller's side, the least code that passes, a cleanup under green. |
 | [`benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | Vet a performance number before trusting it: the limiter, tuning, physical limits, errors, repeatability, end-to-end relevance, and whether the work happened. |
+| [`create-verification-skill`](./skills/create-verification-skill/SKILL.md) | Generate a project-local skill that launches and drives the real app like a user and captures evidence, then prove it by running it once. |
 | [`reflect`](./skills/reflect/SKILL.md) | After a task: propose lessons to encode, and apply only the ones you approve. |
 | [`correct`](./skills/correct/SKILL.md) | Make the mistakes agents keep repeating in a repository impossible: architecture, types, a check, a test, and written rules last. |
 | [`setup-vkit`](./skills/setup-vkit/SKILL.md) | Install vkit, or link newly pulled skills. |
