@@ -82,8 +82,15 @@ vic-mode restates the goal and the smallest change that meets it, picks a playbo
 |---|---|
 | [`vic-mode`](./skills/vic-mode/SKILL.md) | The entry point for any non-trivial task. |
 | [`interrogate`](./skills/interrogate/SKILL.md) | A review panel that keeps only findings proven by a run. vic-mode also starts it for risky changes. |
+| [`arena`](./skills/arena/SKILL.md) | A bakeoff: several candidates attempt the same design, a rubric fixed in advance picks a base, and the best parts of the others are grafted in. |
 | [`agent-team`](./skills/agent-team/SKILL.md) | Peer agent sessions in herdr panes, each in its own worktree, coordinated by the agent you talk to. Opt-in, limited to the CLIs you allow. |
+| [`architect`](./skills/architect/SKILL.md) | Design before code: trace what the change touches, sketch two shapes, freeze the chosen one as a contract, and own it while the code is built. |
+| [`tdd`](./skills/tdd/SKILL.md) | Test-driven development inside any task: a failing test from the caller's side, the least code that passes, a cleanup under green. |
+| [`benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | Vet a performance number before trusting it: the limiter, tuning, physical limits, errors, repeatability, end-to-end relevance, and whether the work happened. |
+| [`create-verification-skill`](./skills/create-verification-skill/SKILL.md) | Generate a project-local skill that launches and drives the real app like a user and captures evidence, then prove it by running it once. |
 | [`reflect`](./skills/reflect/SKILL.md) | After a task: propose lessons to encode, and apply only the ones you approve. |
+| [`correct`](./skills/correct/SKILL.md) | Make the mistakes agents keep repeating in a repository impossible: architecture, types, a check, a test, and written rules last. |
+| [`unslop`](./skills/unslop/SKILL.md) | Cut machine-written tells from any prose, in English and Chinese. vic-mode applies it to replies, commits, request bodies, and documents. |
 | [`setup-vkit`](./skills/setup-vkit/SKILL.md) | Install vkit, or link newly pulled skills. |
 
 ### Playbooks
@@ -96,7 +103,10 @@ vic-mode restates the goal and the smallest change that meets it, picks a playbo
 | [refactoring](./skills/vic-mode/playbooks/refactoring.md) | Structure changes that keep behavior identical. |
 | [prototype](./skills/vic-mode/playbooks/prototype.md) | A throwaway experiment that settles a design question. |
 | [perf-issue](./skills/vic-mode/playbooks/perf-issue.md) | Too slow or too costly: a measured target, a baseline, one change per measurement. |
-| [runtime-forensics](./skills/vic-mode/playbooks/runtime-forensics.md) | A live process misbehaves: capture a dump or profile, reduce it, diagnose. No fix. |
+| [hillclimb](./skills/vic-mode/playbooks/hillclimb.md) | Improve one metric over many attempts: a frozen measurement, keep or revert each change, a decision log. |
+| [runtime-forensics](./skills/vic-mode/playbooks/runtime-forensics.md) | A live process misbehaves, or an existing dump or trace needs reading: capture or load it, reduce it, diagnose. No fix. |
+| [figure-it-out](./skills/vic-mode/playbooks/figure-it-out.md) | Large or unattended work no other playbook fits: design the phases first, run each as an experiment, keep a decision log. |
+| [multi-phase-plan](./skills/vic-mode/playbooks/multi-phase-plan.md) | A plan only: several requests in landing order, each with its dependencies and concrete checks. |
 | [opening-a-change](./skills/vic-mode/playbooks/opening-a-change.md) | Commits and the pull or merge request. Every playbook ends here. |
 | [babysit](./skills/vic-mode/playbooks/babysit.md) | Take an open pull or merge request to merge-ready on GitHub or GitLab. Never merges. |
 | [pause-safely](./skills/vic-mode/playbooks/pause-safely.md) | Stop on request: a `wip` commit and a resume note another session can pick up. |
@@ -157,7 +167,7 @@ vic-mode still delegates, so the main context stays small, but picks the model p
 ## Make it yours
 
 - Fork it and rename `vic-mode` to your own mode.
-- Keep personal preferences (reply language, tools, tone) in your own agent instructions, not here. vkit holds engineering discipline only.
+- Keep personal preferences (reply language, tools) in your own agent instructions, not here. vkit holds engineering discipline, and writing discipline through the `unslop` skill.
 - Run `/reflect` after a task that taught you something. It routes each lesson to vkit, your own instructions, or the project, and prefers a check over more prose. Run it in the session where the task happened. With a plugin install, vkit edits go to your clone, named by a line such as `vkit clone: ~/src/vkit` in your instructions, or reflect asks for it; push and update the plugin to pick them up.
 
 ## Contributing

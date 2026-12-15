@@ -19,7 +19,8 @@ Drop anything that only applies to this one task. One occurrence is an anecdote,
 | Kind of lesson | Destination |
 |---|---|
 | Engineering discipline that holds for any project | vkit: a principle, a playbook step, or a check |
-| A personal preference (language, tone, favorite tools) | The user's own agent config, outside vkit |
+| A writing pattern that makes any text worse (filler, a stock phrase, a misused connector) | vkit: a rule in the **unslop** skill |
+| A personal preference (reply language, favorite tools) | The user's own agent config, outside vkit |
 | A rule for one repository | That repository's `AGENTS.md`, or better, a check in its CI |
 | Anything naming an organization, internal system, or person | Never vkit. vkit is public. Route it to the user's config or the project. |
 

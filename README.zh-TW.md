@@ -84,8 +84,15 @@ vic-mode 會重述目標和能達成目標的最小改動，然後挑一個 play
 |---|---|
 | [`vic-mode`](./skills/vic-mode/SKILL.md) | 任何非小事的任務的入口。 |
 | [`interrogate`](./skills/interrogate/SKILL.md) | 審查小組，只保留能用實際執行證明的問題。改動有風險時，vic-mode 也會自動啟動它。 |
+| [`arena`](./skills/arena/SKILL.md) | 比稿：多個候選做同一個設計，用事先定好的評分標準挑一個當基底，再把其他候選的優點移植進去。 |
 | [`agent-team`](./skills/agent-team/SKILL.md) | 在 herdr pane 裡協作的多個 agent session，各自使用獨立的 worktree，由你正在對話的 agent 協調。需明確開啟，而且只用你允許的 CLI。 |
+| [`architect`](./skills/architect/SKILL.md) | 先設計再寫程式：追出改動會碰到的系統，畫兩種形狀，把選定的形狀凍結成合約，實作期間由自己掌管。 |
+| [`tdd`](./skills/tdd/SKILL.md) | 在任何任務裡用測試驅動開發：從 caller 的角度先寫會失敗的測試，寫出剛好讓它通過的程式，再在全綠的狀態下整理。 |
+| [`benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | 相信效能數字之前先檢驗：瓶頸在哪、兩邊有沒有調好、是否超過物理上限、有沒有錯誤、能否重現、端到端是否有意義、工作是否真的執行。 |
+| [`create-verification-skill`](./skills/create-verification-skill/SKILL.md) | 為專案產生自己的驗證 skill：像使用者一樣啟動、操作真正的 app 並留下證據，產生後實際跑一次證明可用。 |
 | [`reflect`](./skills/reflect/SKILL.md) | 任務結束後，提出值得記下的教訓，只套用你核准的部分。 |
+| [`correct`](./skills/correct/SKILL.md) | 讓 agent 在 repo 裡反覆犯的錯不可能再發生：依序用架構、型別、檢查、測試，最後才寫成文字規則。 |
+| [`unslop`](./skills/unslop/SKILL.md) | 刪掉文字裡的 AI 腔，中英文都適用。vic-mode 會套用在回覆、commit、PR 內容和文件上。 |
 | [`setup-vkit`](./skills/setup-vkit/SKILL.md) | 安裝 vkit，或連結新 pull 下來的 skill。 |
 
 ### Playbook
@@ -98,7 +105,10 @@ vic-mode 會重述目標和能達成目標的最小改動，然後挑一個 play
 | [refactoring](./skills/vic-mode/playbooks/refactoring.md) | 只改結構，行為保持不變。 |
 | [prototype](./skills/vic-mode/playbooks/prototype.md) | 用丟棄式的實驗解決設計問題。 |
 | [perf-issue](./skills/vic-mode/playbooks/perf-issue.md) | 太慢或太耗資源：先定可量測的目標和基準線，每次只改一件事再量。 |
-| [runtime-forensics](./skills/vic-mode/playbooks/runtime-forensics.md) | 執行中的程式出問題：抓 dump 或 profile、找出元凶、確認成因，不修。 |
+| [hillclimb](./skills/vic-mode/playbooks/hillclimb.md) | 長期改善單一指標：量測方式先固定，每次改動不是保留就是退回，並留下決策紀錄。 |
+| [runtime-forensics](./skills/vic-mode/playbooks/runtime-forensics.md) | 執行中的程式出問題，或手上已有 dump、trace 要判讀：抓取或載入、找出元凶、確認成因，不修。 |
+| [figure-it-out](./skills/vic-mode/playbooks/figure-it-out.md) | 沒有其他 playbook 適用的大型或無人看管工作：先設計階段，每個階段當成實驗來跑，並留下決策紀錄。 |
+| [multi-phase-plan](./skills/vic-mode/playbooks/multi-phase-plan.md) | 只交計畫：拆成多個 request，標出落地順序、相依關係和每一個的具體檢查方式，不寫程式。 |
 | [opening-a-change](./skills/vic-mode/playbooks/opening-a-change.md) | commit 和 PR／MR。所有 playbook 最後都走這裡。 |
 | [babysit](./skills/vic-mode/playbooks/babysit.md) | 把開著的 PR／MR 推到可合併狀態，支援 GitHub 和 GitLab，不會替你合併。 |
 | [pause-safely](./skills/vic-mode/playbooks/pause-safely.md) | 你要求暫停時：留一個 `wip` commit 和交接筆記，讓別的 session 接手。 |
@@ -159,7 +169,7 @@ vic-mode 仍然會委派工作，讓主 context 保持精簡，但會依工作�
 ## 變成你自己的
 
 - Fork 之後，把 `vic-mode` 改成你自己的 mode。
-- 個人偏好（回覆語言、慣用工具、語氣）放在你自己的 agent 指令檔裡，不要放進這裡。vkit 只放工程紀律。
+- 個人偏好（回覆語言、慣用工具）放在你自己的 agent 指令檔裡，不要放進這裡。vkit 放工程紀律，以及透過 `unslop` skill 規範的寫作紀律。
 - 任務學到東西後執行 `/reflect`。它會把每條教訓分配到 vkit、你自己的指令檔或專案本身，而且優先寫成檢查，其次才是文字。要在做那個任務的 session 裡執行。用 plugin 安裝時，vkit 的修改會寫進你的 clone：可以在指令檔加一行像 `vkit clone: ~/src/vkit` 指定位置，沒寫的話 reflect 會問你；push 並更新 plugin 後才會生效。
 
 ## 貢獻

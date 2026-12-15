@@ -15,15 +15,19 @@ Every path below is relative to the folder that holds this file. Resolve that fo
 
 ## Non-negotiables
 
-- Code → name the data shape first. A change that crosses a module or public API boundary → settle the caller's usage and the types before the body.
+- Code → name the data shape first. New structure whose shape is not obvious (new types or state, a new module, a change across a module or public API boundary, a bug whose root cause is a design flaw) → run the **architect** skill (`../architect/SKILL.md`) before writing bodies.
 - Code that crosses a trust boundary → read **treat-input-as-hostile** before writing it. A trust boundary is a new or changed entry point (endpoint, handler, consumer, job reading external files), an authorization check, or code that handles secrets or personal data.
+- The user asks for TDD or test-first → run the **tdd** skill (`../tdd/SKILL.md`) inside the task's playbook. It replaces the build steps, not the playbook.
+- A design you will keep that is contested or costly to get wrong (an API, a schema, a data model, a design document) → run the **arena** skill (`../arena/SKILL.md`) when the user asks for it or the architect skill's sketches did not settle it. A question a throwaway run can settle goes to `prototype` instead.
 - A question you could settle by running something → run it (see `playbooks/prototype.md`) instead of asking.
-- Done means proven on the real artifact (**prove-it-works**). "It compiles" and "tests I did not run" are not evidence.
+- Done means proven on the real artifact (**prove-it-works**). "It compiles" and "tests I did not run" are not evidence. When the repository has a `verify-<app>` skill, use it for that proof. When the proof keeps costing the same setup, suggest `/create-verification-skill`.
 - Every claim in the reply carries its evidence or a label: measured, inferred, or guess.
-- A measured number → **explain-the-number** before reporting it.
+- Prose, your reply included → write it through the **unslop** skill (`../unslop/SKILL.md`). That covers reports, commit messages, request bodies, review replies, documents, and decision log rows.
+- A measured number → **explain-the-number** before reporting it. A performance number (latency, throughput, memory, cost) also goes through the **benchmark-checklist** skill (`../benchmark-checklist/SKILL.md`).
 - Every change ends with `playbooks/opening-a-change.md`, which owns commits, pull or merge requests, and their language.
+- Long or unattended work (a run of hours, an agent team, a loop) → keep a decision log per `decision-log.md`, and end the reply with its Attention section.
 - Every wait (loop, poll, or watch) has a deadline and exits on both the success and the failure end state. Check for leftover waits before you stop.
-- A lesson worth keeping → suggest `/reflect` at the end. Never edit vkit itself mid-task.
+- A lesson worth keeping → suggest `/reflect` at the end. A mistake the repository's history shows agents making again and again → suggest `/correct`. Never edit vkit itself mid-task.
 
 ## Principles
 
@@ -137,15 +141,18 @@ Open `playbooks/<name>.md`.
 | `refactoring` | A change to structure that must keep behavior identical. |
 | `prototype` | A throwaway experiment that settles a design or behavior question. |
 | `perf-issue` | Too slow or too costly: a measured target, a baseline, one change per measurement. |
-| `runtime-forensics` | A live process misbehaves (leak, busy CPU, stuck threads): capture, reduce, diagnose. No fix. |
+| `hillclimb` | One metric improved over many attempts (build time, size, flake rate, an eval score): a frozen measurement, keep or revert each change. |
+| `runtime-forensics` | A live process misbehaves (leak, busy CPU, stuck threads), or a dump, profile, or trace from one needs reading: capture or load, reduce, diagnose. No fix. |
+| `figure-it-out` | Large or unattended work no other playbook fits: frame a falsifiable done, design the phases, run each as an experiment, keep a decision log. |
+| `multi-phase-plan` | The user wants a plan, not code: several requests in landing order, each with its dependencies and concrete checks. No implementation. |
 | `opening-a-change` | Commits and the pull or merge request. Every other playbook ends here. |
 | `babysit` | Take an open pull or merge request to merge-ready: conflicts, review threads, CI. Never merges. |
 | `pause-safely` | An explicit request to pause or hand off: a `wip` commit and a resume note. |
 | `session-pickup` | Continue work another session started, from its resume note, branch, or trail. |
 | `worktree-cleanup` | Remove finished worktrees without losing uncommitted or unpushed work. |
 
-No playbook fits → write a short playbook for this task in your reply first (steps, the check each step ends with, what done means), then follow it.
+No playbook fits → for large, multi-part, or unattended work, run `figure-it-out`. For anything smaller, write a short playbook in your reply first (steps, the check each step ends with, what done means), then follow it.
 
 ## Reply
 
-Lead with what changed for the user. Short declarative sentences. Evidence or a label on every claim. Never hand the user a check you could have run. List anything that waits on the user at the end, each item answerable from the reply alone.
+Lead with what changed for the user. Write it through **unslop**. Evidence or a label on every claim. Never hand the user a check you could have run. List anything that waits on the user at the end, each item answerable from the reply alone.

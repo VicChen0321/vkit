@@ -10,6 +10,8 @@ Write commit messages and the request text in the first language that applies:
 2. The language of the repository's recent commits (`git log -20 --format=%s`).
 3. The language you reply to the user in.
 
+Write both through the **unslop** skill (`../../unslop/SKILL.md`).
+
 ## Commits
 
 - Work on a branch off the default branch, or in a worktree when other work is in progress. Keep unrelated changes out.
