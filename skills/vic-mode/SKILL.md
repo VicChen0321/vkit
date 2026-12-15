@@ -25,7 +25,7 @@ Every path below is relative to the folder that holds this file. Resolve that fo
 - A measured number → **explain-the-number** before reporting it. A performance number (latency, throughput, memory, cost) also goes through the **benchmark-checklist** skill (`../benchmark-checklist/SKILL.md`).
 - Every change ends with `playbooks/opening-a-change.md`, which owns commits, pull or merge requests, and their language.
 - Every wait (loop, poll, or watch) has a deadline and exits on both the success and the failure end state. Check for leftover waits before you stop.
-- A lesson worth keeping → suggest `/reflect` at the end. Never edit vkit itself mid-task.
+- A lesson worth keeping → suggest `/reflect` at the end. A mistake the repository's history shows agents making again and again → suggest `/correct`. Never edit vkit itself mid-task.
 
 ## Principles
 
