@@ -10,7 +10,7 @@ Edit text so it reads as written by an engineer who knows the subject: specific,
 
 Rule numbers are stable ids that other files cite. A rule that is removed leaves its number unused.
 
-Apply it to the final text, not to quoted material: code, logs, command output, error messages, and other people's words stay as they are.
+Apply it to the final text, not to quoted material. Code, logs, command output, error messages, and other people's words stay as they are.
 
 ## Content
 

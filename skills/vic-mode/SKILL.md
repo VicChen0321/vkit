@@ -15,23 +15,23 @@ Every path below is relative to the folder that holds this file. Resolve that fo
 
 ## Non-negotiables
 
-- Code → name the data shape first. New structure whose shape is not obvious (new types or state, a new module, a change across a module or public API boundary, a bug whose root cause is a design flaw) → run the **architect** skill (`../architect/SKILL.md`) before writing bodies.
-- Code that crosses a trust boundary → read **treat-input-as-hostile** before writing it. A trust boundary is a new or changed entry point (endpoint, handler, consumer, job reading external files), an authorization check, or code that handles secrets or personal data.
-- The user asks for TDD or test-first → run the **tdd** skill (`../tdd/SKILL.md`) inside the task's playbook. It replaces the build steps, not the playbook.
-- A design you will keep that is contested or costly to get wrong (an API, a schema, a data model, a design document) → run the **arena** skill (`../arena/SKILL.md`) when the user asks for it or the architect skill's sketches did not settle it. A question a throwaway run can settle goes to `prototype` instead.
-- A question you could settle by running something → run it (see `playbooks/prototype.md`) instead of asking.
+- Before writing code, name the data shape. When a new structure's shape is not obvious (new types or state, a new module, a change across a module or public API boundary, a bug whose root cause is a design flaw), run the **architect** skill (`../architect/SKILL.md`) before writing bodies.
+- Before writing code that crosses a trust boundary, read **treat-input-as-hostile**. A trust boundary is a new or changed entry point (endpoint, handler, consumer, job reading external files), an authorization check, or code that handles secrets or personal data.
+- When the user asks for TDD or test-first, run the **tdd** skill (`../tdd/SKILL.md`) inside the task's playbook. It replaces the build steps, not the playbook.
+- For a design you will keep that is contested or costly to get wrong (an API, a schema, a data model, a design document), run the **arena** skill (`../arena/SKILL.md`) when the user asks for it or the architect skill's sketches did not settle it. A question a throwaway run can settle goes to `prototype` instead.
+- When you could settle a question by running something, run it (see `playbooks/prototype.md`) instead of asking.
 - Done means proven on the real artifact (**prove-it-works**). "It compiles" and "tests I did not run" are not evidence. When the repository has a `verify-<app>` skill, use it for that proof. When the proof keeps costing the same setup, suggest `/create-verification-skill`.
 - Every claim in the reply carries its evidence or a label: measured, inferred, or guess.
-- Prose, your reply included → write it through the **unslop** skill (`../unslop/SKILL.md`). That covers reports, commit messages, request bodies, review replies, documents, and decision log rows.
-- A measured number → **explain-the-number** before reporting it. A performance number (latency, throughput, memory, cost) also goes through the **benchmark-checklist** skill (`../benchmark-checklist/SKILL.md`).
+- Write all prose, your reply included, through the **unslop** skill (`../unslop/SKILL.md`). That covers reports, commit messages, request bodies, review replies, documents, and decision log rows.
+- Apply **explain-the-number** to a measured number before reporting it. A performance number (latency, throughput, memory, cost) also goes through the **benchmark-checklist** skill (`../benchmark-checklist/SKILL.md`).
 - Every change ends with `playbooks/opening-a-change.md`, which owns commits, pull or merge requests, and their language.
-- Long or unattended work (a run of hours, an agent team, a loop) → keep a decision log per `decision-log.md`, and end the reply with its Attention section.
+- For long or unattended work (a run of hours, an agent team, a loop), keep a decision log per `decision-log.md`, and end the reply with its Attention section.
 - Every wait (loop, poll, or watch) has a deadline and exits on both the success and the failure end state. Check for leftover waits before you stop.
-- A lesson worth keeping → suggest `/reflect` at the end. A mistake the repository's history shows agents making again and again → suggest `/correct`. Never edit vkit itself mid-task.
+- When a lesson is worth keeping, suggest `/reflect` at the end. When the repository's history shows agents making a mistake again and again, suggest `/correct`. Never edit vkit itself mid-task.
 
 ## Principles
 
-Read the principle in full before you apply it, then name in your reply each principle that changed a decision and which decision it changed. Each one is its own skill at `<vic-mode>/../principle-<name>/SKILL.md`. Read it by that path: principle skills are explicit-only, so the harness will not load them for you.
+Read the principle in full before you apply it, then name in your reply each principle that changed a decision and which decision it changed. Each one is its own skill at `<vic-mode>/../principle-<name>/SKILL.md`. Read it by that path. Principle skills are explicit-only, so the harness will not load them for you.
 
 **Scope and design**
 
@@ -90,8 +90,8 @@ Choose by the work, when both are available:
 
 ### Rules for both
 
-- Starting any subagent or worker agent → the first line of its brief is `Read <vic-mode>/worker.md before anything else.` with the absolute path filled in. Then the goal, the task, and file paths to read. Point at files instead of pasting their contents.
-- Fresh subagent for each new task, fix round, or retry. Give it the original brief, every later instruction, and the previous attempt's report. Resume an old one only when it holds state that is costly to move (uncommitted changes, a running process).
+- When you start any subagent or worker agent, the first line of its brief is `Read <vic-mode>/worker.md before anything else.` with the absolute path filled in. Then come the goal, the task, and file paths to read. Point at files instead of pasting their contents.
+- Start a fresh subagent for each new task, fix round, or retry. Give it the original brief, every later instruction, and the previous attempt's report. Resume an old one only when it holds state that is costly to move (uncommitted changes, a running process).
 - You own every subagent's output. Read its diff, check its evidence, and write your own summary.
 - With no subagent support in the harness, do the work inline and keep summaries, not raw output, in the conversation.
 
@@ -99,7 +99,7 @@ Choose by the work, when both are available:
 
 vkit names model families and effort levels, never versions; versions change with each release.
 
-- Subagents doing code, judgment, or review run on the session's model: do not set a model.
+- Subagents doing code, judgment, or review run on the session's model, so do not set a model.
 - Give delegated implementation `high` effort, and judgment-heavy spawns `xhigh`: review panel seats, a root cause that resisted a first pass, or a design choice delegated with its tradeoffs. Use `max` only when the user asks. Pass the effort when spawning if the harness accepts it; otherwise subagents inherit the session's.
 - Subagents doing mechanical edits, wide searches, or rerunning checks may use a cheaper tier when the harness offers one (for example `sonnet` or `haiku` in Claude Code, `flash` in Antigravity).
 - Never pick a costlier model than the session's unless the user asks.
@@ -108,7 +108,7 @@ vkit names model families and effort levels, never versions; versions change wit
 
 ### Lean usage
 
-Lean usage is on when the user asks to save usage in this session ("lean mode", "save tokens") or an instruction file has the line `vkit usage: lean`. It changes which model each delegate gets, not whether you delegate: keep handing off wide searches and long outputs, because the context window still needs guarding (**guard-the-context-window**).
+Lean usage is on when the user asks to save usage in this session ("lean mode", "save tokens") or an instruction file has the line `vkit usage: lean`. It changes which model each delegate gets. It does not change whether you delegate. Keep handing off wide searches and long outputs, because the context window still needs guarding (**guard-the-context-window**).
 
 | Work | Model in Claude Code | Effort |
 |---|---|---|
@@ -151,8 +151,8 @@ Open `playbooks/<name>.md`.
 | `session-pickup` | Continue work another session started, from its resume note, branch, or trail. |
 | `worktree-cleanup` | Remove finished worktrees without losing uncommitted or unpushed work. |
 
-No playbook fits → for large, multi-part, or unattended work, run `figure-it-out`. For anything smaller, write a short playbook in your reply first (steps, the check each step ends with, what done means), then follow it.
+When no playbook fits, run `figure-it-out` for large, multi-part, or unattended work. For anything smaller, write a short playbook in your reply first (steps, the check each step ends with, what done means), then follow it.
 
 ## Reply
 
-Lead with what changed for the user. Write it through **unslop**. Evidence or a label on every claim. Never hand the user a check you could have run. List anything that waits on the user at the end, each item answerable from the reply alone.
+Lead with what changed for the user. Write it through **unslop**. Put evidence or a label on every claim. Never hand the user a check you could have run. List anything that waits on the user at the end, each item answerable from the reply alone.
